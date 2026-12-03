@@ -15,8 +15,8 @@
 
 ## 比较版本或生成新主题
 
-- **比较版本：**在本地打开 [HTML 对比报告](00-十五份HTML全面对比报告.html)，从表格进入五个版本。也可以直接阅读 [Markdown 对比报告](00-十五份HTML全面对比报告.md) 或查看[完整索引](索引.md)。
-- **生成新主题：**打开[中文提示词](%7Btool-or-domain%7D-2026-07-29-mindset.zh.md)或[英文提示词](%7Btool-or-domain%7D-2026-07-29-mindset.en.md)，把开头的主题占位符替换成你的主题，再把整份提示词交给你选用的 AI 工具。现成页面的阅读与这一步无关。
+- **比较版本：**在本地打开 [HTML 对比报告](00-十五份HTML全面对比报告.html)，点击页首的「十五份入口」。也可以直接阅读 [Markdown 对比报告](00-十五份HTML全面对比报告.md) 或查看[完整索引](索引.md)。
+- **生成新主题：**打开[中文提示词](%7Btool-or-domain%7D-2026-07-29-mindset.zh.md)或[英文提示词](%7Btool-or-domain%7D-2026-07-29-mindset.en.md)，替换开头的主题占位符，再把整份提示词交给 AI。模板先生成 Markdown 初稿；如果需要像示例一样的网页，再请 AI 把初稿转换为 HTML。
 
 ## 离线阅读与数据
 - 15 份 HTML 都不读写 localStorage 和 sessionStorage，也不发 fetch 请求，不保存任何数据。
@@ -25,7 +25,7 @@
 
 ## 验证修改
 
-从仓库根目录运行 `node --test tests/*.test.mjs`，检查页面的本地导航和 CDN 资源约束。测试不替代浏览器里的交互与手机排版验收。
+从仓库根目录运行 `node --test tests/*.test.mjs`，检查阅读进度、目录高亮逻辑和 CDN 资源约束。测试不检查 HTML 链接目标，也不替代浏览器交互与手机排版验收。
 
 ## 已知限制
 - 断网时，Claude Code 版和 Gemini 3.1 Pro 版加载不到 Mermaid，图不会显示。
