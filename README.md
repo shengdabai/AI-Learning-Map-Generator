@@ -41,6 +41,7 @@
 ├── assets/        # ChatGPT 客户端、Codex CLI、Gemini 3.6 Flash 版共用的 CSS 和 JS
 ├── tests/         # node:test 测试：阅读进度、目录高亮、CDN 资源约束
 ├── 索引.md        # 文件索引
+├── LICENSE        # MIT 开源许可证
 └── .impeccable.md # 设计约定：读者、风格和设计原则
 ```
 
@@ -50,4 +51,4 @@
 
 ## 许可证
 
-仓库目前没有 LICENSE 文件，没有声明开源许可证。
+本项目采用 [MIT License](LICENSE) 开源。
