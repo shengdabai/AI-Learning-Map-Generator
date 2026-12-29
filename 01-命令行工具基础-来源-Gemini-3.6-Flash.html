@@ -13,16 +13,20 @@
       background: var(--paper-deep);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 1.5rem;
+      padding: 1rem;
       margin: 1.5rem 0;
+      min-width: 0;
+      max-width: 100%;
       overflow-x: auto;
     }
     .visual-diagram-box svg {
       width: 100%;
+      max-width: 100%;
       height: auto;
-      min-width: 640px;
       display: block;
     }
+    :focus-visible { outline: 0.18rem solid var(--accent); outline-offset: 0.22rem; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
     .node-rect { fill: var(--paper); stroke: var(--accent); stroke-width: 2; rx: 6px; }
     .node-title { fill: var(--ink); font-weight: bold; font-size: 14px; font-family: var(--body); }
     .node-sub { fill: var(--ink-soft); font-size: 12px; font-family: var(--body); }
@@ -49,7 +53,8 @@
   </header>
 
   <nav class="atlas-nav" aria-label="章节导航">
-    <a class="home-link" href="00-十五份HTML全面对比报告.html">总览</a>
+    <a class="home-link" href="index.html">← 学习地图中心</a>
+    <a href="00-十五份HTML全面对比报告.html">总览</a>
     <a href="#essence">01 本质</a>
     <a href="#world">02 世界</a>
     <a href="#concepts">03 概念</a>

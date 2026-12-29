@@ -26,7 +26,7 @@
   --space-5: clamp(2.7rem, 2rem + 2.4vw, 5rem);
   --measure: 68ch;
   --radius: 0.4rem;
-  --tap-min: 2rem; /* 窄屏触控目标最小边长（32px） */
+  --tap-min: 2.75rem; /* 触控目标最小边长（44px） */
 }
 
 body.topic-cli {
@@ -99,10 +99,12 @@ a {
   position: fixed;
   inset: 0 auto auto 0;
   z-index: 100;
-  width: var(--reading-progress, 0%);
+  width: 100%;
   height: 0.25rem;
   background: var(--accent);
-  transition: width 100ms linear;
+  transform-origin: left center;
+  transform: scaleX(var(--reading-progress-scale, 0));
+  transition: transform 100ms linear;
 }
 
 .skip-link {
@@ -139,7 +141,7 @@ a {
   font-family: var(--display);
   font-size: clamp(16rem, 42vw, 39rem);
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.35;
   pointer-events: none;
 }
 
@@ -183,7 +185,7 @@ h1 {
   max-width: 13ch;
   margin: 0;
   font-size: var(--step-3);
-  line-height: 1.08;
+  line-height: 1.35;
   letter-spacing: -0.035em;
 }
 
@@ -246,7 +248,10 @@ h1 {
 
 .atlas-nav a {
   flex: 0 0 auto;
-  padding: 0.4rem 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0.4rem 0.7rem;
   color: var(--ink-soft);
   border-radius: 99rem;
   font-size: var(--step--1);
@@ -295,13 +300,13 @@ main {
   font-family: var(--display);
   font-size: var(--step-2);
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.35;
 }
 
 .chapter h2 {
   margin: 0;
   font-size: var(--step-2);
-  line-height: 1.2;
+  line-height: 1.35;
 }
 
 .chapter-intro {
@@ -313,7 +318,8 @@ main {
 }
 
 .section-body {
-  max-width: 78rem;
+  min-width: 0;
+  max-width: min(100%, 78rem);
   margin-left: min(5.1rem, 8vw);
 }
 
@@ -797,6 +803,7 @@ code,
   font-family: var(--mono);
   font-size: 0.86em;
   font-variant-ligatures: none;
+  overflow-wrap: anywhere;
 }
 
 .status-band {

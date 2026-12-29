@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="claude 命令核心参数学习地图（Claude Code 深度离线版）：五大治理维度、权限光谱、配置分层与工具链生态。">
 <title>claude 命令核心参数 · AI 时代学习地图 02</title>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js" integrity="sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2" crossorigin="anonymous"></script>
 <style>
 :root{
   --bg:#0B0E14; --surface:#141A26; --surface2:#1A2234; --border:#26304A;
@@ -21,6 +21,13 @@ body{
   line-height:1.75; font-size:16px; -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip-link{
+  position:fixed;z-index:200;top:10px;left:10px;padding:10px 16px;
+  background:var(--accent);color:#0B0E14;font-weight:700;text-decoration:none;border-radius:8px;
+  transform:translateY(-200%);
+}
+.skip-link:focus{transform:translateY(0)}
 
 /* ---------- HERO ---------- */
 .hero{
@@ -47,7 +54,7 @@ body{
 }
 .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
 h1.hero-title{
-  font-size:clamp(38px,6.4vw,68px); line-height:1.08; margin:26px 0 20px;
+  font-size:clamp(34px,6.4vw,68px); line-height:1.35; margin:26px 0 20px;
   letter-spacing:-.02em; font-weight:800;
 }
 h1.hero-title .mono-hl{font-family:var(--mono);color:var(--accent);font-weight:700}
@@ -69,8 +76,9 @@ nav.sticky{
 .nav-scroll{display:flex;gap:2px;overflow-x:auto;padding:11px 0;scrollbar-width:none}
 .nav-scroll::-webkit-scrollbar{display:none}
 .nav-scroll a{
+  display:inline-flex;align-items:center;min-height:44px;
   white-space:nowrap;color:var(--muted);text-decoration:none;font-size:13.5px;
-  padding:7px 13px;border-radius:8px;transition:.18s;border:1px solid transparent;
+  padding:7px 13px;border-radius:8px;transition:color .18s ease, background-color .18s ease, border-color .18s ease;border:1px solid transparent;
 }
 .nav-scroll a:hover{color:var(--text);background:var(--surface2);border-color:var(--border)}
 .nav-scroll a .n{font-family:var(--mono);color:var(--accent);margin-right:6px;font-size:12px}
@@ -80,7 +88,7 @@ section{padding:76px 0 12px;position:relative}
 .sec-head{position:relative;margin-bottom:34px}
 .sec-num{
   position:absolute;top:-46px;left:-6px;font-family:var(--mono);
-  font-size:clamp(66px,11vw,116px);font-weight:800;line-height:1;
+  font-size:clamp(66px,11vw,116px);font-weight:800;line-height:1.35;
   color:var(--accent);opacity:.09;letter-spacing:-.04em;z-index:0;
 }
 .sec-head h2{position:relative;z-index:1;font-size:clamp(25px,3.6vw,36px);letter-spacing:-.01em;font-weight:750}
@@ -97,7 +105,7 @@ em{color:var(--accent);font-style:normal;font-weight:600}
 code, .pill{
   font-family:var(--mono);font-size:.885em;
   background:var(--surface2);border:1px solid var(--border);
-  color:var(--accent);padding:2px 8px;border-radius:6px;white-space:nowrap;
+  color:var(--accent);padding:2px 8px;border-radius:6px;overflow-wrap:anywhere;
 }
 .pill.neutral{color:var(--blue)}
 .pill.warn{color:var(--yellow)}
@@ -117,8 +125,9 @@ pre .s{color:var(--green)}
 .g3{grid-template-columns:repeat(3,1fr)}
 .g4{grid-template-columns:repeat(4,1fr)}
 .card{
+  min-width:0;
   background:var(--surface);border:1px solid var(--border);border-radius:14px;
-  padding:20px 22px;transition:.2s;
+  padding:20px 22px;transition:transform .2s ease, border-color .2s ease;
 }
 .card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .card h4{font-size:15.5px;margin-bottom:9px;display:flex;align-items:center;gap:9px;font-weight:680}
@@ -198,12 +207,13 @@ pre .s{color:var(--green)}
 .layer.l1{background:linear-gradient(90deg,rgba(217,119,87,.13),transparent 70%)}
 .layer.l2{background:linear-gradient(90deg,rgba(122,162,227,.10),transparent 70%)}
 .layer.l3{background:linear-gradient(90deg,rgba(111,207,151,.09),transparent 70%)}
-.arrow-down{text-align:center;color:var(--accent);font-family:var(--mono);font-size:18px;line-height:1;padding:4px 0;background:var(--surface2);border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.arrow-down{text-align:center;color:var(--accent);font-family:var(--mono);font-size:18px;line-height:1.35;padding:4px 0;background:var(--surface2);border-left:1px solid var(--border);border-right:1px solid var(--border)}
 
 /* ---------- DECISION CARDS ---------- */
 .dcard{
+  min-width:0;
   background:var(--surface);border:1px solid var(--border);border-radius:14px;
-  overflow:hidden;transition:.2s;
+  overflow:hidden;transition:border-color .2s ease;
 }
 .dcard:hover{border-color:var(--accent)}
 .dcard .dhead{
@@ -242,9 +252,10 @@ pre .s{color:var(--green)}
 /* ---------- LADDER ---------- */
 .ladder{counter-reset:lad;margin:24px 0;display:flex;flex-direction:column;gap:10px}
 .lad-item{
+  min-width:0;
   display:flex;gap:16px;align-items:flex-start;
   background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:15px 18px;
-  transition:.18s;
+  transition:border-color .18s ease, background-color .18s ease;
 }
 .lad-item:hover{border-color:var(--accent);background:#182031}
 .lad-item .num{
@@ -277,11 +288,16 @@ pre .s{color:var(--green)}
 .finale .fq .blank{color:var(--accent);border-bottom:2px solid var(--accent);padding:0 4px}
 .finale p{margin-top:18px;color:#D6DEEC;font-size:15.5px}
 
-.mermaid{
+.diagram-figure{
   background:var(--surface);border:1px solid var(--border);border-radius:14px;
-  padding:24px 18px;margin:24px 0;text-align:center;overflow-x:auto;
+  padding:20px 16px;margin:24px 0;max-width:100%;min-width:0;overflow-x:auto;
 }
-.figcap{text-align:center;font-size:12.5px;color:var(--muted);margin:-12px 0 24px;font-family:var(--mono)}
+.diagram-svg{display:block;width:100%;max-width:100%;height:auto}
+.mermaid-source{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}
+.mermaid-source summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:13px;font-weight:600}
+.mermaid-source pre{margin:8px 0 0;padding:12px;background:#080B10;border:1px solid var(--border);border-radius:8px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.55;color:var(--text)}
+.mermaid-source pre code{background:none;border:none;padding:0;color:inherit}
+.figcap{text-align:center;font-size:12.5px;color:var(--muted);margin:12px 0 0;font-family:var(--mono)}
 
 .callout{
   border-left:3px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;
@@ -302,17 +318,23 @@ footer .fa{color:var(--accent)}
   .twocol{grid-template-columns:1fr}
 }
 @media(max-width:600px){
+  .wrap{padding:0 16px}
   .g2,.g3,.g4{grid-template-columns:1fr}
-  .card code{white-space:normal;overflow-wrap:anywhere}  /* 长参数名在卡片内换行，不撑宽页面 */
+  .tbl{display:block;overflow-x:auto;max-width:100%}
+  .card code,.tbl code,.warn-card code{white-space:normal;overflow-wrap:anywhere}
   .spec-items{grid-template-columns:1fr}
   .hero{padding:64px 0 46px}
   section{padding:56px 0 8px}
   .drow{flex-direction:column;gap:3px}
   .drow .lbl{flex:none}
 }
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到正文</a>
 
 <!-- ============ HERO ============ -->
 <header class="hero">
@@ -334,9 +356,10 @@ footer .fa{color:var(--accent)}
 </header>
 
 <!-- ============ NAV ============ -->
-<nav class="sticky">
+<nav class="sticky" aria-label="章节导航">
   <div class="wrap">
     <div class="nav-scroll">
+      <a href="index.html">← 学习地图中心</a>
       <a href="#s1"><span class="n">01</span>本质</a>
       <a href="#s2"><span class="n">02</span>世界模型</a>
       <a href="#s3"><span class="n">03</span>概念地图</a>
@@ -351,7 +374,7 @@ footer .fa{color:var(--accent)}
   </div>
 </nav>
 
-<main class="wrap">
+<main id="main" class="wrap">
 
 <!-- ============ 01 本质 ============ -->
 <section id="s1">
@@ -527,30 +550,99 @@ footer .fa{color:var(--accent)}
     下面按"这个参数在回答哪个治理问题"重新组织——记住维度，参数就能自己长出来。
   </p>
 
-  <div class="mermaid">
-flowchart TD
-    C["claude 命令"] --> D1["① 会话生命周期"]
-    C --> D2["② 权限边界"]
-    C --> D3["③ 模型与算力"]
-    C --> D4["④ 交互模式"]
-    C --> D5["⑤ 上下文注入"]
-    D1 --> A1["-c 续最近会话"]
-    D1 --> A2["-r 挑历史会话"]
-    D1 --> A3["会话内 resume compact clear"]
-    D2 --> B1["--permission-mode 五档"]
-    D2 --> B2["--allowedTools 白名单"]
-    D2 --> B3["--disallowedTools 黑名单"]
-    D3 --> E1["--model 选大脑"]
-    D3 --> E2["--fallback-model 兜底"]
-    D4 --> F1["-p 无头执行"]
-    D4 --> F2["--output-format 给谁消费"]
-    D4 --> F3["--max-turns 预算护栏"]
-    D5 --> G1["--add-dir 扩大视野"]
-    D5 --> G2["--append-system-prompt 改守则"]
-    D5 --> G3["--mcp-config 接外部工具"]
-    D5 --> G4["--settings 配置分层"]
-  </div>
-  <div class="figcap">图 1 · 五个维度展开出的参数族</div>
+  <figure class="diagram-figure">
+    <svg class="diagram-svg" viewBox="0 0 880 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cc2-dim-title cc2-dim-desc">
+      <title id="cc2-dim-title">claude 命令五大治理维度参数族</title>
+      <desc id="cc2-dim-desc">claude 命令展开为五个治理维度：会话生命周期（-c、-r、resume/compact/clear）、权限边界（--permission-mode、--allowedTools、--disallowedTools）、模型与算力（--model、--fallback-model）、交互模式（-p、--output-format、--max-turns）和上下文注入（--add-dir、--append-system-prompt、--mcp-config、--settings）。</desc>
+      <defs>
+        <marker id="cc2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97757"/>
+        </marker>
+      </defs>
+      <rect x="6" y="6" width="868" height="378" rx="14" fill="#0B0E14" stroke="#26304A"/>
+
+      <rect x="340" y="20" width="200" height="44" rx="10" fill="#2A1A16" stroke="#D97757" stroke-width="2.2"/>
+      <text x="440" y="47" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">claude 命令治理面</text>
+
+      <rect x="20" y="102" width="156" height="40" rx="8" fill="#1A2234" stroke="#D97757"/>
+      <text x="98" y="127" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">① 会话生命周期</text>
+      <rect x="190" y="102" width="156" height="40" rx="8" fill="#1A2234" stroke="#E4695E"/>
+      <text x="268" y="127" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">② 权限边界</text>
+      <rect x="360" y="102" width="156" height="40" rx="8" fill="#1A2234" stroke="#7AA2E3"/>
+      <text x="438" y="127" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">③ 模型与算力</text>
+      <rect x="530" y="102" width="156" height="40" rx="8" fill="#1A2234" stroke="#E9C46A"/>
+      <text x="608" y="127" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">④ 交互模式</text>
+      <rect x="700" y="102" width="160" height="40" rx="8" fill="#1A2234" stroke="#6FCF97"/>
+      <text x="780" y="127" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">⑤ 上下文注入</text>
+
+      <path d="M 380 64 L 110 99" fill="none" stroke="#D97757" stroke-width="1.6" marker-end="url(#cc2-arr)"/>
+      <path d="M 410 64 L 272 99" fill="none" stroke="#D97757" stroke-width="1.6" marker-end="url(#cc2-arr)"/>
+      <line x1="440" y1="64" x2="440" y2="99" stroke="#D97757" stroke-width="1.6" marker-end="url(#cc2-arr)"/>
+      <path d="M 470 64 L 604 99" fill="none" stroke="#D97757" stroke-width="1.6" marker-end="url(#cc2-arr)"/>
+      <path d="M 500 64 L 770 99" fill="none" stroke="#D97757" stroke-width="1.6" marker-end="url(#cc2-arr)"/>
+
+      <rect x="20" y="164" width="156" height="42" rx="7" fill="#141A26" stroke="#26304A"/>
+      <text x="98" y="190" text-anchor="middle" fill="#E8ECF4" font-size="11.5">-c 续最近会话</text>
+      <rect x="20" y="218" width="156" height="42" rx="7" fill="#141A26" stroke="#26304A"/>
+      <text x="98" y="244" text-anchor="middle" fill="#E8ECF4" font-size="11.5">-r 挑历史会话</text>
+      <rect x="20" y="272" width="156" height="46" rx="7" fill="#141A26" stroke="#26304A"/>
+      <text x="98" y="292" text-anchor="middle" fill="#E8ECF4" font-size="11">会话内控制</text>
+      <text x="98" y="309" text-anchor="middle" fill="#92A0B8" font-size="10.5">resume / compact / clear</text>
+
+      <rect x="190" y="164" width="156" height="42" rx="7" fill="#141A26" stroke="#26304A"/>
+      <text x="268" y="190" text-anchor="middle" fill="#E8ECF4" font-size="11">--permission-mode 五档</text>
+      <rect x="190" y="218" width="156" height="42" rx="7" fill="#141A26" stroke="#26304A"/>
+      <text x="268" y="244" text-anchor="middle" fill="#E8ECF4" font-size="11">--allowedTools 白名单</text>
+      <rect x="190" y="272" width="156" height="46" rx="7" fill="#141A26" stroke="#26304A"/>
+      <text x="268" y="299" text-anchor="middle" fill="#E8ECF4" font-size="11">--disallowedTools 黑名单</text>
+
+      <rect x="360" y="164" width="156" height="42" rx="7" fill="#141A26" stroke="#26304A"/>
+      <text x="438" y="190" text-anchor="middle" fill="#E8ECF4" font-size="11.5">--model 选大脑</text>
+      <rect x="360" y="218" width="156" height="42" rx="7" fill="#141A26" stroke="#26304A"/>
+      <text x="438" y="244" text-anchor="middle" fill="#E8ECF4" font-size="11">--fallback-model 兜底</text>
+
+      <rect x="530" y="164" width="156" height="42" rx="7" fill="#141A26" stroke="#26304A"/>
+      <text x="608" y="190" text-anchor="middle" fill="#E8ECF4" font-size="11.5">-p 无头执行</text>
+      <rect x="530" y="218" width="156" height="42" rx="7" fill="#141A26" stroke="#26304A"/>
+      <text x="608" y="244" text-anchor="middle" fill="#E8ECF4" font-size="11">--output-format 消费方</text>
+      <rect x="530" y="272" width="156" height="46" rx="7" fill="#141A26" stroke="#26304A"/>
+      <text x="608" y="299" text-anchor="middle" fill="#E8ECF4" font-size="11">--max-turns 预算护栏</text>
+
+      <rect x="700" y="164" width="160" height="42" rx="7" fill="#141A26" stroke="#26304A"/>
+      <text x="780" y="190" text-anchor="middle" fill="#E8ECF4" font-size="11">--add-dir 扩大视野</text>
+      <rect x="700" y="218" width="160" height="42" rx="7" fill="#141A26" stroke="#26304A"/>
+      <text x="780" y="244" text-anchor="middle" fill="#E8ECF4" font-size="10.5">--append-system-prompt</text>
+      <rect x="700" y="272" width="160" height="42" rx="7" fill="#141A26" stroke="#26304A"/>
+      <text x="780" y="298" text-anchor="middle" fill="#E8ECF4" font-size="11">--mcp-config 外部工具</text>
+      <rect x="700" y="324" width="160" height="42" rx="7" fill="#141A26" stroke="#26304A"/>
+      <text x="780" y="350" text-anchor="middle" fill="#E8ECF4" font-size="11">--settings 配置分层</text>
+    </svg>
+    <figcaption class="figcap">图 1 · 五个维度展开出的参数族（离线矢量图）</figcaption>
+    <details class="mermaid-source">
+      <summary>查看原始 Mermaid 源码</summary>
+      <pre><code>flowchart TD
+    C["claude 命令"] --&gt; D1["① 会话生命周期"]
+    C --&gt; D2["② 权限边界"]
+    C --&gt; D3["③ 模型与算力"]
+    C --&gt; D4["④ 交互模式"]
+    C --&gt; D5["⑤ 上下文注入"]
+    D1 --&gt; A1["-c 续最近会话"]
+    D1 --&gt; A2["-r 挑历史会话"]
+    D1 --&gt; A3["会话内 resume compact clear"]
+    D2 --&gt; B1["--permission-mode 五档"]
+    D2 --&gt; B2["--allowedTools 白名单"]
+    D2 --&gt; B3["--disallowedTools 黑名单"]
+    D3 --&gt; E1["--model 选大脑"]
+    D3 --&gt; E2["--fallback-model 兜底"]
+    D4 --&gt; F1["-p 无头执行"]
+    D4 --&gt; F2["--output-format 给谁消费"]
+    D4 --&gt; F3["--max-turns 预算护栏"]
+    D5 --&gt; G1["--add-dir 扩大视野"]
+    D5 --&gt; G2["--append-system-prompt 改守则"]
+    D5 --&gt; G3["--mcp-config 接外部工具"]
+    D5 --&gt; G4["--settings 配置分层"]</code></pre>
+    </details>
+  </figure>
 
   <h3 style="font-size:19px;margin:34px 0 14px;font-weight:700">① 会话生命周期 · 记忆从哪来</h3>
   <div class="grid g2">
@@ -936,24 +1028,86 @@ flowchart TD
     哪些事该交给它、哪些事该交给它旁边的东西。
   </p>
 
-  <div class="mermaid">
-flowchart LR
-    U["你 / 终端 / shell"] --> CC["claude CLI"]
-    API["Anthropic API 与模型"] --> CC
-    SET["settings 分层 与 CLAUDE.md"] --> CC
-    CC --> HK["hooks 生命周期脚本"]
-    CC --> MCP["MCP server 生态"]
-    CC --> SA["subagents 并行扇出"]
-    CC --> FS["文件系统 与 git"]
-    HK --> FS
-    MCP --> EXT["外部系统 数据库 内部 API"]
-    CC --> CI["CI 与定时任务 走 -p"]
-    CI --> BILL["独立 API 计费桶"]
-    GIT["git worktree"] --> CC
-    TMUX["tmux 多会话编排"] --> CC
-    LD["launchd 或 cron"] --> CI
-  </div>
-  <div class="figcap">图 2 · claude CLI 在工具链中的位置</div>
+  <figure class="diagram-figure">
+    <svg class="diagram-svg" viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cc2-eco-title cc2-eco-desc">
+      <title id="cc2-eco-title">claude CLI 在工程工具链中的位置</title>
+      <desc id="cc2-eco-desc">用户终端、Anthropic API、settings 与 CLAUDE.md、git worktree、tmux 汇聚进入 claude CLI；向外连接 hooks、MCP server 与外部系统、subagents、文件系统与 git，以及经由 launchd/cron 驱动的 -p CI 定时任务与独立计费桶。</desc>
+      <defs>
+        <marker id="cc2-eco-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97757"/>
+        </marker>
+      </defs>
+      <rect x="6" y="6" width="868" height="318" rx="14" fill="#0B0E14" stroke="#26304A"/>
+
+      <rect x="20" y="24" width="212" height="40" rx="8" fill="#1A2234" stroke="#7AA2E3"/>
+      <text x="126" y="49" text-anchor="middle" fill="#E8ECF4" font-size="12">你 / 终端 / shell</text>
+      <rect x="20" y="76" width="212" height="40" rx="8" fill="#1A2234" stroke="#7AA2E3"/>
+      <text x="126" y="101" text-anchor="middle" fill="#E8ECF4" font-size="12">Anthropic API 与模型</text>
+      <rect x="20" y="128" width="212" height="40" rx="8" fill="#1A2234" stroke="#7AA2E3"/>
+      <text x="126" y="153" text-anchor="middle" fill="#E8ECF4" font-size="12">settings 分层 &amp; CLAUDE.md</text>
+      <rect x="20" y="180" width="212" height="40" rx="8" fill="#1A2234" stroke="#6FCF97"/>
+      <text x="126" y="205" text-anchor="middle" fill="#E8ECF4" font-size="12">git worktree &amp; tmux 多会话</text>
+      <rect x="20" y="252" width="212" height="40" rx="8" fill="#1A2234" stroke="#E9C46A"/>
+      <text x="126" y="277" text-anchor="middle" fill="#E8ECF4" font-size="12">launchd / cron 定时调度</text>
+
+      <rect x="302" y="102" width="150" height="72" rx="12" fill="#2A1A16" stroke="#D97757" stroke-width="2.4"/>
+      <text x="377" y="135" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">claude CLI</text>
+      <text x="377" y="156" text-anchor="middle" fill="#D97757" font-size="11" font-family="monospace">CONTROL PLANE</text>
+
+      <rect x="518" y="24" width="166" height="40" rx="8" fill="#1A2234" stroke="#6FCF97"/>
+      <text x="601" y="49" text-anchor="middle" fill="#E8ECF4" font-size="12">hooks 生命周期脚本</text>
+      <rect x="518" y="80" width="166" height="40" rx="8" fill="#1A2234" stroke="#7AA2E3"/>
+      <text x="601" y="105" text-anchor="middle" fill="#E8ECF4" font-size="12">MCP server 生态</text>
+      <rect x="518" y="136" width="166" height="40" rx="8" fill="#1A2234" stroke="#D97757"/>
+      <text x="601" y="161" text-anchor="middle" fill="#E8ECF4" font-size="12">subagents 并行扇出</text>
+      <rect x="518" y="192" width="166" height="40" rx="8" fill="#1A2234" stroke="#6FCF97"/>
+      <text x="601" y="217" text-anchor="middle" fill="#E8ECF4" font-size="12">文件系统 &amp; git</text>
+      <rect x="518" y="252" width="166" height="40" rx="8" fill="#1A2234" stroke="#E9C46A"/>
+      <text x="601" y="277" text-anchor="middle" fill="#E8ECF4" font-size="12">CI 与定时任务 (-p)</text>
+
+      <rect x="716" y="76" width="144" height="48" rx="8" fill="#141A26" stroke="#7AA2E3"/>
+      <text x="788" y="97" text-anchor="middle" fill="#E8ECF4" font-size="11.5">外部系统 / DB</text>
+      <text x="788" y="114" text-anchor="middle" fill="#92A0B8" font-size="10.5">内部 API</text>
+
+      <rect x="716" y="248" width="144" height="48" rx="8" fill="#141A26" stroke="#E9C46A"/>
+      <text x="788" y="269" text-anchor="middle" fill="#E8ECF4" font-size="11.5">独立 API 计费桶</text>
+      <text x="788" y="286" text-anchor="middle" fill="#92A0B8" font-size="10.5">自动化预算隔离</text>
+
+      <path d="M 232 44 L 300 116" fill="none" stroke="#7AA2E3" stroke-width="1.6" marker-end="url(#cc2-eco-arr)"/>
+      <path d="M 232 96 L 300 128" fill="none" stroke="#7AA2E3" stroke-width="1.6" marker-end="url(#cc2-eco-arr)"/>
+      <line x1="232" y1="148" x2="299" y2="148" stroke="#7AA2E3" stroke-width="1.6" marker-end="url(#cc2-eco-arr)"/>
+      <path d="M 232 200 L 300 164" fill="none" stroke="#6FCF97" stroke-width="1.6" marker-end="url(#cc2-eco-arr)"/>
+
+      <path d="M 452 114 L 515 48" fill="none" stroke="#D97757" stroke-width="1.6" marker-end="url(#cc2-eco-arr)"/>
+      <path d="M 452 126 L 515 100" fill="none" stroke="#D97757" stroke-width="1.6" marker-end="url(#cc2-eco-arr)"/>
+      <line x1="452" y1="146" x2="515" y2="154" stroke="#D97757" stroke-width="1.6" marker-end="url(#cc2-eco-arr)"/>
+      <path d="M 452 162 L 515 210" fill="none" stroke="#D97757" stroke-width="1.6" marker-end="url(#cc2-eco-arr)"/>
+      <path d="M 432 174 L 515 264" fill="none" stroke="#E9C46A" stroke-width="1.6" marker-end="url(#cc2-eco-arr)"/>
+      <line x1="232" y1="272" x2="515" y2="272" stroke="#E9C46A" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#cc2-eco-arr)"/>
+
+      <line x1="684" y1="100" x2="713" y2="100" stroke="#7AA2E3" stroke-width="1.6" marker-end="url(#cc2-eco-arr)"/>
+      <line x1="684" y1="272" x2="713" y2="272" stroke="#E9C46A" stroke-width="1.6" marker-end="url(#cc2-eco-arr)"/>
+    </svg>
+    <figcaption class="figcap">图 2 · claude CLI 在工具链中的位置（离线矢量图）</figcaption>
+    <details class="mermaid-source">
+      <summary>查看原始 Mermaid 源码</summary>
+      <pre><code>flowchart LR
+    U["你 / 终端 / shell"] --&gt; CC["claude CLI"]
+    API["Anthropic API 与模型"] --&gt; CC
+    SET["settings 分层 与 CLAUDE.md"] --&gt; CC
+    CC --&gt; HK["hooks 生命周期脚本"]
+    CC --&gt; MCP["MCP server 生态"]
+    CC --&gt; SA["subagents 并行扇出"]
+    CC --&gt; FS["文件系统 与 git"]
+    HK --&gt; FS
+    MCP --&gt; EXT["外部系统 数据库 内部 API"]
+    CC --&gt; CI["CI 与定时任务 走 -p"]
+    CI --&gt; BILL["独立 API 计费桶"]
+    GIT["git worktree"] --&gt; CC
+    TMUX["tmux 多会话编排"] --&gt; CC
+    LD["launchd 或 cron"] --&gt; CI</code></pre>
+    </details>
+  </figure>
 
   <div class="grid g2">
     <div class="card">
@@ -1333,25 +1487,7 @@ flowchart LR
 
 <footer class="wrap">
   <span>AI 时代学习地图 · <span class="fa">02 / claude 命令核心参数</span></span>
-  <span>2026-07</span>
+  <span>OFFLINE READY</span>
 </footer>
-
-<script>
-mermaid.initialize({
-  startOnLoad:true,
-  theme:'dark',
-  themeVariables:{
-    darkMode:true,
-    background:'#0B0E14',
-    primaryColor:'#1A2234',
-    primaryTextColor:'#E8ECF4',
-    primaryBorderColor:'#26304A',
-    lineColor:'#D97757',
-    secondaryColor:'#141A26',
-    tertiaryColor:'#141A26',
-    fontFamily:'-apple-system,"PingFang SC","Noto Sans SC",sans-serif'
-  }
-});
-</script>
 </body>
 </html>

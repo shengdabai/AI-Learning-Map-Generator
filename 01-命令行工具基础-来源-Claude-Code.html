@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="命令行工具基础学习地图（Claude Code 深度离线版）：从底层进程与标准流机制到生态系统、决策地图与可迁移原则。">
 <title>命令行工具基础 · AI 时代学习地图 01</title>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js" integrity="sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2" crossorigin="anonymous"></script>
 <style>
 :root{
   --bg:#0B0E14; --surface:#141A26; --surface2:#1A2234; --border:#26304A;
@@ -25,10 +25,17 @@ body{
 }
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 a{color:var(--accent);text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip-link{
+  position:fixed;z-index:200;top:10px;left:10px;padding:10px 16px;
+  background:var(--accent);color:#0B0E14;font-weight:700;border-radius:8px;
+  transform:translateY(-200%);
+}
+.skip-link:focus{transform:translateY(0)}
 code,.mono{font-family:var(--mono);font-size:0.9em}
 code{
   background:var(--surface2);border:1px solid var(--border);
-  padding:1px 6px;border-radius:5px;color:var(--accent);
+  padding:1px 6px;border-radius:5px;color:var(--accent);overflow-wrap:anywhere;
 }
 
 /* ============ HERO ============ */
@@ -58,7 +65,7 @@ code{
 }
 .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
 h1.title{
-  font-size:clamp(40px,7vw,68px);line-height:1.1;font-weight:800;
+  font-size:clamp(40px,7vw,68px);line-height:1.35;font-weight:800;
   letter-spacing:-0.02em;margin-bottom:26px;
 }
 h1.title .cursor{
@@ -89,9 +96,9 @@ nav.sticky{
 nav.sticky .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none}
 nav.sticky .wrap::-webkit-scrollbar{display:none}
 nav a{
-  flex:0 0 auto;font-size:13px;color:var(--muted);
+  flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:var(--muted);
   padding:7px 12px;border-radius:8px;border:1px solid transparent;
-  white-space:nowrap;transition:all .16s ease;
+  white-space:nowrap;transition:color .16s ease, background-color .16s ease, border-color .16s ease;
 }
 nav a .n{font-family:var(--mono);color:var(--border);margin-right:6px;font-size:11.5px}
 nav a:hover{color:var(--accent);background:var(--accent-dim);border-color:var(--accent-line)}
@@ -103,7 +110,7 @@ section+section{border-top:1px solid var(--border)}
 .sec-head{margin-bottom:38px;position:relative}
 .sec-num{
   font-family:var(--mono);font-size:clamp(64px,11vw,104px);font-weight:800;
-  color:var(--accent);opacity:0.09;line-height:0.85;letter-spacing:-0.04em;
+  color:var(--accent);opacity:0.09;line-height:1.35;letter-spacing:-0.04em;
   display:block;margin-bottom:-24px;user-select:none;
 }
 .sec-head h2{font-size:clamp(26px,4vw,36px);font-weight:750;letter-spacing:-0.01em}
@@ -123,8 +130,9 @@ p strong{color:var(--text);font-weight:600}
 .g3{grid-template-columns:repeat(3,1fr)}
 .g4{grid-template-columns:repeat(4,1fr)}
 .card{
+  min-width:0;
   background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:22px;transition:all .18s ease;
+  border-radius:var(--radius);padding:22px;transition:transform .18s ease, border-color .18s ease, background-color .18s ease;
 }
 .card:hover{border-color:var(--accent-line);background:var(--surface2);transform:translateY(-2px)}
 .card h4{
@@ -150,7 +158,7 @@ p strong{color:var(--text);font-weight:600}
   display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:center;
   background:var(--surface);border:1px solid var(--border);
   border-radius:12px;padding:16px 20px;margin-bottom:10px;
-  position:relative;transition:all .18s ease;
+  position:relative;transition:border-color .18s ease, background-color .18s ease;
 }
 .layer:hover{border-color:var(--accent-line);background:var(--surface2)}
 .layer .tag{
@@ -166,7 +174,7 @@ p strong{color:var(--text);font-weight:600}
 .layer.l4 .tag{color:var(--warn);border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.10)}
 .arrow-down{
   text-align:center;color:var(--border);font-size:15px;
-  line-height:1;margin:-3px 0 7px;font-family:var(--mono);
+  line-height:1.35;margin:-3px 0 7px;font-family:var(--mono);
 }
 
 /* ============ FLOW STRIP ============ */
@@ -190,7 +198,7 @@ p strong{color:var(--text);font-weight:600}
 .flow .step::after{
   content:"›";position:absolute;right:-8px;top:50%;transform:translateY(-50%);
   color:var(--accent);font-size:20px;z-index:2;background:var(--bg);
-  width:16px;text-align:center;line-height:1;
+  width:16px;text-align:center;line-height:1.35;
 }
 .flow .step:last-child::after{display:none}
 
@@ -228,8 +236,9 @@ p strong{color:var(--text);font-weight:600}
 
 /* ============ DECISION CARDS ============ */
 .dec{
+  min-width:0;
   background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);overflow:hidden;transition:all .18s ease;
+  border-radius:var(--radius);overflow:hidden;transition:transform .18s ease, border-color .18s ease;
 }
 .dec:hover{border-color:var(--accent-line);transform:translateY(-2px)}
 .dec .sit{
@@ -310,14 +319,15 @@ p strong{color:var(--text);font-weight:600}
 /* ============ RANKED CARDS ============ */
 .ranked{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .rk{
+  min-width:0;
   display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;
   background:var(--surface);border:1px solid var(--border);
-  border-radius:12px;padding:16px;transition:all .18s ease;
+  border-radius:12px;padding:16px;transition:transform .18s ease, border-color .18s ease, background-color .18s ease;
 }
 .rk:hover{border-color:var(--accent-line);background:var(--surface2);transform:translateX(3px)}
 .rk .num{
   font-family:var(--mono);font-size:21px;font-weight:700;color:var(--accent);
-  opacity:0.55;line-height:1.2;text-align:center;
+  opacity:0.55;line-height:1.35;text-align:center;
 }
 .rk b{display:block;font-size:15px;margin-bottom:5px}
 .rk span{font-size:13.5px;color:var(--muted);line-height:1.6}
@@ -356,17 +366,21 @@ p strong{color:var(--text);font-weight:600}
 }
 .mis .right b{color:var(--accent);font-weight:650}
 
-/* ============ MERMAID ============ */
+/* ============ OFFLINE DIAGRAMS ============ */
 .diagram{
   background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:26px 20px;margin-bottom:26px;
-  overflow-x:auto;
+  border-radius:var(--radius);padding:20px 16px;margin-bottom:26px;
+  max-width:100%;min-width:0;overflow-x:auto;
 }
 .diagram .cap{
   font-family:var(--mono);font-size:11.5px;color:var(--muted);
-  letter-spacing:0.08em;text-align:center;margin-top:16px;
+  letter-spacing:0.08em;text-align:center;margin-top:14px;
 }
-.mermaid{display:flex;justify-content:center;min-height:60px}
+.diagram-svg{display:block;width:100%;max-width:100%;height:auto}
+.mermaid-source{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}
+.mermaid-source summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:13px;font-weight:600}
+.mermaid-source pre{margin-top:8px;padding:12px;background:#080B10;border:1px solid var(--border);border-radius:8px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.55;color:var(--text)}
+.mermaid-source pre code{background:none;border:none;padding:0;color:inherit}
 
 /* ============ CALLOUT ============ */
 .callout{
@@ -468,6 +482,7 @@ footer .d{font-family:var(--mono);font-size:12px;color:var(--border)}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到正文</a>
 
 <!-- ==================== HERO ==================== -->
 <header class="hero">
@@ -487,8 +502,9 @@ footer .d{font-family:var(--mono);font-size:12px;color:var(--border)}
 </header>
 
 <!-- ==================== NAV ==================== -->
-<nav class="sticky">
+<nav class="sticky" aria-label="章节导航">
   <div class="wrap">
+    <a href="index.html">← 学习地图中心</a>
     <a href="#s1"><span class="n">01</span>本质</a>
     <a href="#s2"><span class="n">02</span>世界模型</a>
     <a href="#s3"><span class="n">03</span>概念地图</a>
@@ -503,6 +519,7 @@ footer .d{font-family:var(--mono);font-size:12px;color:var(--border)}
 </nav>
 
 <!-- ==================== 01 本质 ==================== -->
+<main id="main">
 <section id="s1">
   <div class="wrap">
     <div class="sec-head">
@@ -743,36 +760,104 @@ footer .d{font-family:var(--mono);font-size:12px;color:var(--border)}
       概念不是平铺的词汇表，而是有<strong>依赖层级</strong>的：底层概念解释中层为什么这样设计，中层概念解释生态层为什么能成立。跳过底层直接学中层，就是背语法；理解了底层，中层几乎不用记。
     </p>
 
-    <div class="diagram">
-      <pre class="mermaid">
-flowchart TD
-    A["进程 Process"] --> B["文件描述符 0 1 2"]
-    B --> C["stdin 标准输入"]
-    B --> D["stdout 标准输出"]
-    B --> E["stderr 标准错误"]
-    A --> F["退出码 Exit Code"]
-    D --> G["管道 Pipe"]
-    C --> G
-    D --> H["重定向 Redirect"]
-    E --> H
-    H --> I["文件系统"]
-    G --> J["组合能力 Composability"]
-    F --> K["条件执行与错误处理"]
-    L["Shell"] --> A
-    L --> M["通配符展开"]
-    L --> N["变量与环境"]
-    N --> O["PATH 查找程序"]
-    O --> A
-    M --> A
-    J --> P["脚本 Script"]
-    K --> P
-    P --> Q["自动化与定时任务"]
-    P --> R["AI Agent 工具调用"]
-    I --> S["版本控制 git"]
-    A --> T["远程执行 ssh"]
-      </pre>
-      <div class="cap">图 1 · 从底层机制到生态能力的依赖链条</div>
-    </div>
+    <figure class="diagram">
+      <svg class="diagram-svg" viewBox="0 0 880 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cc-cli-dep-title cc-cli-dep-desc">
+        <title id="cc-cli-dep-title">CLI 从底层机制到生态能力的依赖链条</title>
+        <desc id="cc-cli-dep-desc">Shell 驱动通配符展开、变量与环境、PATH 与进程；进程通过文件描述符（stdin/stdout/stderr）与退出码，支撑管道、重定向与错误处理，进一步演化为脚本、自动化、AI Agent、版本控制与远程执行。</desc>
+        <defs>
+          <marker id="cc1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ADE80"/>
+          </marker>
+        </defs>
+        <rect x="6" y="6" width="868" height="398" rx="14" fill="#0B0E14" stroke="#26304A"/>
+        <text x="26" y="32" fill="#4ADE80" font-size="11" font-family="monospace" font-weight="700">LAYER 1 · 底层原语</text>
+        <text x="26" y="168" fill="#60A5FA" font-size="11" font-family="monospace" font-weight="700">LAYER 2 · 流与组合协议</text>
+        <text x="26" y="302" fill="#A78BFA" font-size="11" font-family="monospace" font-weight="700">LAYER 3 · 生态能力与自动化</text>
+
+        <rect x="28" y="46" width="110" height="44" rx="8" fill="#1A2234" stroke="#4ADE80" stroke-width="1.8"/>
+        <text x="83" y="73" text-anchor="middle" fill="#E8ECF4" font-size="13" font-weight="700">Shell</text>
+        <rect x="172" y="46" width="128" height="44" rx="8" fill="#1A2234" stroke="#26304A"/>
+        <text x="236" y="73" text-anchor="middle" fill="#E8ECF4" font-size="12">通配符 / 变量环境</text>
+        <rect x="330" y="46" width="136" height="44" rx="8" fill="#1A2234" stroke="#26304A"/>
+        <text x="398" y="73" text-anchor="middle" fill="#E8ECF4" font-size="12">PATH 查找程序</text>
+        <rect x="500" y="46" width="146" height="44" rx="8" fill="#142921" stroke="#4ADE80" stroke-width="2"/>
+        <text x="573" y="73" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">进程 Process</text>
+        <rect x="684" y="46" width="164" height="44" rx="8" fill="#1A2234" stroke="#FBBF24"/>
+        <text x="766" y="73" text-anchor="middle" fill="#E8ECF4" font-size="12">退出码 Exit Code</text>
+
+        <rect x="36" y="182" width="196" height="48" rx="8" fill="#1A2234" stroke="#60A5FA" stroke-width="1.8"/>
+        <text x="134" y="203" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">文件描述符 0 / 1 / 2</text>
+        <text x="134" y="221" text-anchor="middle" fill="#92A0B8" font-size="11">stdin · stdout · stderr</text>
+
+        <rect x="262" y="182" width="150" height="48" rx="8" fill="#1A2234" stroke="#4ADE80"/>
+        <text x="337" y="211" text-anchor="middle" fill="#E8ECF4" font-size="12.5" font-weight="700">管道 Pipe</text>
+
+        <rect x="440" y="182" width="166" height="48" rx="8" fill="#1A2234" stroke="#60A5FA"/>
+        <text x="523" y="203" text-anchor="middle" fill="#E8ECF4" font-size="12.5" font-weight="700">重定向 Redirect</text>
+        <text x="523" y="221" text-anchor="middle" fill="#92A0B8" font-size="11">接入文件系统</text>
+
+        <rect x="636" y="182" width="212" height="48" rx="8" fill="#1A2234" stroke="#FBBF24"/>
+        <text x="742" y="203" text-anchor="middle" fill="#E8ECF4" font-size="12.5" font-weight="700">组合能力 &amp; 条件错误处理</text>
+        <text x="742" y="221" text-anchor="middle" fill="#92A0B8" font-size="11">Composability + &amp;&amp; / ||</text>
+
+        <rect x="28" y="318" width="150" height="52" rx="8" fill="#1A2234" stroke="#A78BFA"/>
+        <text x="103" y="349" text-anchor="middle" fill="#E8ECF4" font-size="12.5" font-weight="700">脚本 Script</text>
+        <rect x="200" y="318" width="166" height="52" rx="8" fill="#1A2234" stroke="#A78BFA"/>
+        <text x="283" y="349" text-anchor="middle" fill="#E8ECF4" font-size="12.5" font-weight="700">自动化与定时任务</text>
+        <rect x="388" y="318" width="174" height="52" rx="8" fill="#142921" stroke="#4ADE80" stroke-width="2"/>
+        <text x="475" y="349" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">AI Agent 工具调用</text>
+        <rect x="584" y="318" width="128" height="52" rx="8" fill="#1A2234" stroke="#60A5FA"/>
+        <text x="648" y="349" text-anchor="middle" fill="#E8ECF4" font-size="12.5" font-weight="700">版本控制 git</text>
+        <rect x="732" y="318" width="120" height="52" rx="8" fill="#1A2234" stroke="#60A5FA"/>
+        <text x="792" y="349" text-anchor="middle" fill="#E8ECF4" font-size="12.5" font-weight="700">远程执行 ssh</text>
+
+        <line x1="138" y1="68" x2="169" y2="68" stroke="#4ADE80" stroke-width="1.8" marker-end="url(#cc1-arr)"/>
+        <line x1="300" y1="68" x2="327" y2="68" stroke="#4ADE80" stroke-width="1.8" marker-end="url(#cc1-arr)"/>
+        <line x1="466" y1="68" x2="497" y2="68" stroke="#4ADE80" stroke-width="1.8" marker-end="url(#cc1-arr)"/>
+        <line x1="646" y1="68" x2="681" y2="68" stroke="#4ADE80" stroke-width="1.8" marker-end="url(#cc1-arr)"/>
+
+        <path d="M 550 90 L 160 179" fill="none" stroke="#4ADE80" stroke-width="1.8" marker-end="url(#cc1-arr)"/>
+        <line x1="232" y1="206" x2="259" y2="206" stroke="#4ADE80" stroke-width="1.8" marker-end="url(#cc1-arr)"/>
+        <line x1="412" y1="206" x2="437" y2="206" stroke="#4ADE80" stroke-width="1.8" marker-end="url(#cc1-arr)"/>
+        <path d="M 337 230 Q 480 264 680 232" fill="none" stroke="#4ADE80" stroke-width="1.6" marker-end="url(#cc1-arr)"/>
+        <line x1="766" y1="90" x2="766" y2="179" stroke="#FBBF24" stroke-width="1.8" marker-end="url(#cc1-arr)"/>
+
+        <path d="M 710 230 Q 410 282 120 316" fill="none" stroke="#A78BFA" stroke-width="1.8" marker-end="url(#cc1-arr)"/>
+        <line x1="178" y1="344" x2="197" y2="344" stroke="#4ADE80" stroke-width="1.8" marker-end="url(#cc1-arr)"/>
+        <line x1="366" y1="344" x2="385" y2="344" stroke="#4ADE80" stroke-width="1.8" marker-end="url(#cc1-arr)"/>
+        <path d="M 523 230 L 636 315" fill="none" stroke="#60A5FA" stroke-width="1.8" marker-end="url(#cc1-arr)"/>
+        <path d="M 605 90 Q 860 130 812 315" fill="none" stroke="#60A5FA" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#cc1-arr)"/>
+      </svg>
+      <figcaption class="cap">图 1 · 从底层机制到生态能力的依赖链条（离线矢量图）</figcaption>
+      <details class="mermaid-source">
+        <summary>查看原始 Mermaid 源码</summary>
+        <pre><code>flowchart TD
+    A["进程 Process"] --&gt; B["文件描述符 0 1 2"]
+    B --&gt; C["stdin 标准输入"]
+    B --&gt; D["stdout 标准输出"]
+    B --&gt; E["stderr 标准错误"]
+    A --&gt; F["退出码 Exit Code"]
+    D --&gt; G["管道 Pipe"]
+    C --&gt; G
+    D --&gt; H["重定向 Redirect"]
+    E --&gt; H
+    H --&gt; I["文件系统"]
+    G --&gt; J["组合能力 Composability"]
+    F --&gt; K["条件执行与错误处理"]
+    L["Shell"] --&gt; A
+    L --&gt; M["通配符展开"]
+    L --&gt; N["变量与环境"]
+    N --&gt; O["PATH 查找程序"]
+    O --&gt; A
+    M --&gt; A
+    J --&gt; P["脚本 Script"]
+    K --&gt; P
+    P --&gt; Q["自动化与定时任务"]
+    P --&gt; R["AI Agent 工具调用"]
+    I --&gt; S["版本控制 git"]
+    A --&gt; T["远程执行 ssh"]</code></pre>
+      </details>
+    </figure>
 
     <div class="tier">
       <div class="tier-head">
@@ -1139,26 +1224,79 @@ flowchart TD
       任何工具都不是孤立的。理解 CLI 在生态里的<strong>位置</strong>，你才知道什么时候用它、什么时候用别的、以及为什么它在 AI 时代突然从“老古董”变成了“基础设施”。
     </p>
 
-    <div class="diagram">
-      <pre class="mermaid">
-flowchart LR
-    U1["Unix 哲学 1970s"] --> CLI["命令行接口"]
-    U2["POSIX 标准"] --> CLI
-    U3["电传打字机与终端历史"] --> CLI
-    CLI --> D1["脚本自动化"]
-    CLI --> D2["CI CD 持续交付"]
-    CLI --> D3["服务器与云运维"]
-    CLI --> D4["AI Agent 工具调用"]
-    C1["git 版本控制"] -.协同.-> CLI
-    C2["ssh 远程执行"] -.协同.-> CLI
-    C3["包管理器"] -.协同.-> CLI
-    C4["Claude Code 等 Agent"] -.协同.-> CLI
-    A1["图形界面 GUI"] -.替代.-> CLI
-    A2["低代码平台"] -.替代.-> CLI
-    A3["自然语言直接委派"] -.替代.-> CLI
-      </pre>
-      <div class="cap">图 2 · CLI 的生态位：上游血统、下游应用、协同伙伴与替代方案</div>
-    </div>
+    <figure class="diagram">
+      <svg class="diagram-svg" viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cc-cli-eco-title cc-cli-eco-desc">
+        <title id="cc-cli-eco-title">CLI 的生态位：上游血统、下游应用、协同伙伴与替代方案</title>
+        <desc id="cc-cli-eco-desc">上游的 Unix 哲学、POSIX 标准和终端历史汇入命令行接口；下游驱动脚本自动化、CI/CD、云运维与 AI Agent；git、ssh、包管理器和 Agent 与之协同；GUI、低代码和自然语言委派构成替代或外层封装。</desc>
+        <defs>
+          <marker id="cc1-eco-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ADE80"/>
+          </marker>
+        </defs>
+        <rect x="6" y="6" width="868" height="318" rx="14" fill="#0B0E14" stroke="#26304A"/>
+
+        <text x="34" y="34" fill="#60A5FA" font-size="11" font-family="monospace" font-weight="700">UPSTREAM 上游血统</text>
+        <rect x="28" y="48" width="188" height="44" rx="8" fill="#1A2234" stroke="#60A5FA"/>
+        <text x="122" y="75" text-anchor="middle" fill="#E8ECF4" font-size="12.5">Unix 哲学 1970s</text>
+        <rect x="28" y="106" width="188" height="44" rx="8" fill="#1A2234" stroke="#60A5FA"/>
+        <text x="122" y="133" text-anchor="middle" fill="#E8ECF4" font-size="12.5">POSIX 标准</text>
+        <rect x="28" y="164" width="188" height="44" rx="8" fill="#1A2234" stroke="#60A5FA"/>
+        <text x="122" y="191" text-anchor="middle" fill="#E8ECF4" font-size="12.5">电传打字机与终端历史</text>
+
+        <rect x="336" y="96" width="188" height="68" rx="12" fill="#142921" stroke="#4ADE80" stroke-width="2.4"/>
+        <text x="430" y="126" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">命令行接口 CLI</text>
+        <text x="430" y="148" text-anchor="middle" fill="#4ADE80" font-size="11" font-family="monospace">NARROW WAIST</text>
+
+        <text x="668" y="34" fill="#4ADE80" font-size="11" font-family="monospace" font-weight="700">DOWNSTREAM 下游应用</text>
+        <rect x="656" y="44" width="196" height="38" rx="8" fill="#1A2234" stroke="#4ADE80"/>
+        <text x="754" y="68" text-anchor="middle" fill="#E8ECF4" font-size="12.5">脚本自动化</text>
+        <rect x="656" y="92" width="196" height="38" rx="8" fill="#1A2234" stroke="#4ADE80"/>
+        <text x="754" y="116" text-anchor="middle" fill="#E8ECF4" font-size="12.5">CI / CD 持续交付</text>
+        <rect x="656" y="140" width="196" height="38" rx="8" fill="#1A2234" stroke="#4ADE80"/>
+        <text x="754" y="164" text-anchor="middle" fill="#E8ECF4" font-size="12.5">服务器与云运维</text>
+        <rect x="656" y="188" width="196" height="38" rx="8" fill="#142921" stroke="#4ADE80" stroke-width="1.8"/>
+        <text x="754" y="212" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">AI Agent 工具调用</text>
+
+        <rect x="28" y="246" width="416" height="58" rx="10" fill="#141A26" stroke="#A78BFA" stroke-dasharray="5,4"/>
+        <text x="44" y="268" fill="#A78BFA" font-size="11" font-family="monospace" font-weight="700">协同伙伴 (Complements)</text>
+        <text x="44" y="290" fill="#E8ECF4" font-size="12">git 版本控制 · ssh 远程执行 · 包管理器 · Claude Code 等 Agent</text>
+
+        <rect x="466" y="246" width="386" height="58" rx="10" fill="#141A26" stroke="#FBBF24" stroke-dasharray="5,4"/>
+        <text x="482" y="268" fill="#FBBF24" font-size="11" font-family="monospace" font-weight="700">替代 / 封装方案 (Alternatives)</text>
+        <text x="482" y="290" fill="#E8ECF4" font-size="12">图形界面 GUI · 低代码平台 · 自然语言直接委派</text>
+
+        <path d="M 216 70 L 333 118" fill="none" stroke="#60A5FA" stroke-width="1.8" marker-end="url(#cc1-eco-arr)"/>
+        <line x1="216" y1="128" x2="333" y2="128" stroke="#60A5FA" stroke-width="1.8" marker-end="url(#cc1-eco-arr)"/>
+        <path d="M 216 186 L 333 142" fill="none" stroke="#60A5FA" stroke-width="1.8" marker-end="url(#cc1-eco-arr)"/>
+
+        <path d="M 524 114 L 653 64" fill="none" stroke="#4ADE80" stroke-width="1.8" marker-end="url(#cc1-eco-arr)"/>
+        <line x1="524" y1="124" x2="653" y2="112" stroke="#4ADE80" stroke-width="1.8" marker-end="url(#cc1-eco-arr)"/>
+        <line x1="524" y1="138" x2="653" y2="158" stroke="#4ADE80" stroke-width="1.8" marker-end="url(#cc1-eco-arr)"/>
+        <path d="M 524 150 L 653 206" fill="none" stroke="#4ADE80" stroke-width="1.8" marker-end="url(#cc1-eco-arr)"/>
+
+        <path d="M 260 246 L 395 168" fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#cc1-eco-arr)"/>
+        <path d="M 600 246 L 465 168" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#cc1-eco-arr)"/>
+      </svg>
+      <figcaption class="cap">图 2 · CLI 的生态位：上游血统、下游应用、协同伙伴与替代方案（离线矢量图）</figcaption>
+      <details class="mermaid-source">
+        <summary>查看原始 Mermaid 源码</summary>
+        <pre><code>flowchart LR
+    U1["Unix 哲学 1970s"] --&gt; CLI["命令行接口"]
+    U2["POSIX 标准"] --&gt; CLI
+    U3["电传打字机与终端历史"] --&gt; CLI
+    CLI --&gt; D1["脚本自动化"]
+    CLI --&gt; D2["CI CD 持续交付"]
+    CLI --&gt; D3["服务器与云运维"]
+    CLI --&gt; D4["AI Agent 工具调用"]
+    C1["git 版本控制"] -.协同.-&gt; CLI
+    C2["ssh 远程执行"] -.协同.-&gt; CLI
+    C3["包管理器"] -.协同.-&gt; CLI
+    C4["Claude Code 等 Agent"] -.协同.-&gt; CLI
+    A1["图形界面 GUI"] -.替代.-&gt; CLI
+    A2["低代码平台"] -.替代.-&gt; CLI
+    A3["自然语言直接委派"] -.替代.-&gt; CLI</code></pre>
+      </details>
+    </figure>
 
     <div class="grid g2">
       <div class="card">
@@ -1648,34 +1786,14 @@ flowchart LR
     </div>
   </div>
 </section>
+</main>
 
 <!-- ==================== FOOTER ==================== -->
 <footer>
   <div class="wrap">
     <div class="s"><b>AI 时代学习地图</b> · 01 命令行工具基础</div>
-    <div class="d">GENERATED 2026-07-29 · MENTAL MODEL SERIES</div>
+    <div class="d">OFFLINE READY · MENTAL MODEL SERIES</div>
   </div>
 </footer>
-
-<script>
-mermaid.initialize({
-  startOnLoad:true,
-  theme:'dark',
-  securityLevel:'strict',
-  flowchart:{curve:'basis',padding:16,nodeSpacing:42,rankSpacing:52,useMaxWidth:true},
-  themeVariables:{
-    darkMode:true,
-    background:'#0B0E14',
-    primaryColor:'#1A2234',
-    primaryTextColor:'#E8ECF4',
-    primaryBorderColor:'#26304A',
-    lineColor:'#4ADE80',
-    secondaryColor:'#141A26',
-    tertiaryColor:'#141A26',
-    fontFamily:'-apple-system,"PingFang SC","Noto Sans SC",sans-serif',
-    fontSize:'14px'
-  }
-});
-</script>
 </body>
 </html>

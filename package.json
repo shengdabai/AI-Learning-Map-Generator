@@ -1,0 +1,15 @@
+{
+  "name": "ai-learning-map-generator",
+  "version": "2.0.0",
+  "description": "Zero-CDN, offline-first interactive 10-section AI Era Learning Map Generator and 15-map multi-model showcase hub.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://shengdabai.github.io/AI-Learning-Map-Generator/",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
