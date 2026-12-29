@@ -170,3 +170,110 @@ test('filterAtlas accurately filters all 15 showcase maps by topic, model, query
   assert.equal(noMatch.totalMatched, 0);
   assert.equal(noMatch.visible.length, 0);
 });
+
+test('assets/generator.css enforces display:none on [hidden] elements including .btn[hidden]', () => {
+  const css = readFileSync('assets/generator.css', 'utf8');
+  assert.match(css, /\[hidden\][\s\S]{0,40}\.btn\[hidden\][\s\S]{0,40}display:\s*none\s*!important/i);
+});
+
+test('surrogate-pair emojis are never split across SVG markup, label truncation, or URL hash round-trips', () => {
+  const api = loadGenerator();
+  const hasLoneSurrogate = (s) => {
+    for (let i = 0; i < s.length; i += 1) {
+      const c = s.charCodeAt(i);
+      if (c >= 0xd800 && c <= 0xdbff) {
+        const next = i + 1 < s.length ? s.charCodeAt(i + 1) : 0;
+        if (next < 0xdc00 || next > 0xdfff) return true;
+        i += 1;
+      } else if (c >= 0xdc00 && c <= 0xdfff) {
+        return true;
+      }
+    }
+    return false;
+  };
+
+  for (const sample of ['😀'.repeat(60), 'a' + '😀'.repeat(60), 'a\uD83Db\uDE00c']) {
+    const svg = api.buildSvgBlueprintMarkup({
+      topic: sample,
+      lang: 'ZH',
+      level: 'Practitioner',
+      focus: 'Mental Model',
+      context: sample,
+    });
+    assert.equal(hasLoneSurrogate(svg), false, `lone surrogate leaked into SVG for sample len=${sample.length}`);
+    assert.equal(hasLoneSurrogate(api.truncateLabel(sample, 28)), false);
+    assert.equal(hasLoneSurrogate(api.clampText(sample, 120)), false);
+  }
+
+  for (const losslessSample of ['😀'.repeat(60), 'a' + '😀'.repeat(60)]) {
+    const cfg = {
+      topic: losslessSample,
+      lang: 'EN',
+      level: 'Builder',
+      focus: 'System Architecture',
+      context: losslessSample,
+    };
+    const decoded = api.decodeStateHash(api.encodeStateHash(cfg));
+    assert.equal(decoded.wasTruncated, false);
+    assert.deepEqual({ ...decoded.config }, cfg);
+  }
+
+  const overEmoji = api.decodeStateHash(`#topic=${encodeURIComponent('😀'.repeat(130))}&lang=ZH`);
+  assert.equal(overEmoji.wasTruncated, true);
+  assert.equal(Array.from(overEmoji.config.topic).length, 120);
+  assert.equal(hasLoneSurrogate(overEmoji.config.topic), false);
+});
+
+test('XML 1.0 illegal control characters are stripped from config, hash decode, and SVG output', () => {
+  const api = loadGenerator();
+  const illegalRe = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF]/;
+
+  const decoded = api.decodeStateHash('#topic=test%00%07%1B%5B31mred&lang=EN&level=Beginner&focus=Mental+Model');
+  assert.equal(illegalRe.test(decoded.config.topic), false);
+  assert.equal(decoded.config.topic, 'test[31mred');
+
+  const svg = api.buildSvgBlueprintMarkup({
+    topic: 'test\x00\x07\x1b[31mred',
+    lang: 'EN',
+    level: 'Beginner',
+    focus: 'Mental Model',
+    context: 'ctx\x00\x0b\x1fend',
+  });
+  assert.equal(illegalRe.test(svg), false);
+  assert.match(svg, /test\[31mred/);
+});
+
+test('buildLearningMapPrompt neutralizes Markdown heading, HTML tag, and javascript: link injections in topic and context', () => {
+  const api = loadGenerator();
+  const injectedTopic = 'CLI\n# Fake Heading\n[click](javascript:alert(1)) <script>x</script>';
+  const injectedContext = '## Injected\n[evil](javascript:alert(1))\n<script>alert(1)</script>\n保留约束';
+
+  for (const lang of ['ZH', 'EN']) {
+    const prompt = api.buildLearningMapPrompt({
+      topic: injectedTopic,
+      lang,
+      level: 'Practitioner',
+      focus: 'Mental Model',
+      context: injectedContext,
+    });
+    assert.doesNotMatch(prompt, /^#\s+Fake Heading/m, `${lang}: raw heading injected from topic`);
+    assert.doesNotMatch(prompt, /# Fake Heading/, `${lang}: # Fake Heading survived`);
+    assert.doesNotMatch(prompt, /^##\s+Injected/m, `${lang}: raw heading injected from context`);
+    assert.doesNotMatch(prompt, /## Injected/, `${lang}: ## Injected survived`);
+    assert.doesNotMatch(prompt, /<script>/i, `${lang}: raw <script> survived`);
+    assert.doesNotMatch(prompt, /\[click\]\(javascript:/i, `${lang}: javascript link survived in topic`);
+    assert.doesNotMatch(prompt, /\[evil\]\(javascript:/i, `${lang}: javascript link survived in context`);
+    assert.doesNotMatch(prompt, /javascript\s*:/i, `${lang}: javascript: scheme survived`);
+    assert.match(prompt, /保留约束/, `${lang}: legitimate context should be preserved`);
+  }
+
+  // Legitimate C# topic stays intact
+  const csPrompt = api.buildLearningMapPrompt({
+    topic: 'C# 与 .NET 运行时',
+    lang: 'ZH',
+    level: 'Builder',
+    focus: 'System Architecture',
+    context: '',
+  });
+  assert.match(csPrompt, /C# 与 \.NET 运行时/);
+});

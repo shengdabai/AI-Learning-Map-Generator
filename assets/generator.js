@@ -253,21 +253,92 @@
     },
   };
 
-  function clampText(value, maxLen) {
-    return String(value ?? "").trim().slice(0, maxLen);
+  const XML_ILLEGAL_CONTROL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF]/g;
+
+  function stripXmlControlChars(value) {
+    return String(value ?? "").replace(XML_ILLEGAL_CONTROL_RE, "");
+  }
+
+  function sanitizeSurrogates(value) {
+    const str = String(value ?? "");
+    let out = "";
+    for (let i = 0; i < str.length; i += 1) {
+      const code = str.charCodeAt(i);
+      if (code >= 0xd800 && code <= 0xdbff) {
+        const next = i + 1 < str.length ? str.charCodeAt(i + 1) : 0;
+        if (next >= 0xdc00 && next <= 0xdfff) {
+          out += str[i] + str[i + 1];
+          i += 1;
+        }
+      } else if (code < 0xdc00 || code > 0xdfff) {
+        out += str[i];
+      }
+    }
+    return out;
+  }
+
+  function sanitizeText(value, { singleLine = false } = {}) {
+    let clean = sanitizeSurrogates(stripXmlControlChars(value));
+    if (singleLine) {
+      clean = clean.replace(/[\r\n\t]+/g, " ").replace(/\s{2,}/g, " ");
+    } else {
+      clean = clean.replace(/\r\n?/g, "\n");
+    }
+    return clean.trim();
+  }
+
+  function codePointLength(value) {
+    return Array.from(sanitizeSurrogates(stripXmlControlChars(value))).length;
+  }
+
+  function clampText(value, maxLen, opts) {
+    const clean = sanitizeText(value, opts);
+    const cps = Array.from(clean);
+    if (cps.length <= maxLen) return clean;
+    return cps.slice(0, maxLen).join("").trim();
+  }
+
+  function sanitizeMarkdownText(value) {
+    const raw = sanitizeText(value, { singleLine: false });
+    if (!raw) return "";
+    const normalizedLines = raw
+      .split("\n")
+      .map((line) =>
+        line
+          .trim()
+          .replace(/^#+\s*/, "")
+          .replace(/^>+\s*/, "")
+          .replace(/^([-=*])\1{2,}\s*$/, "")
+      )
+      .filter(Boolean);
+    let out = normalizedLines.join("; ");
+    out = out.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    out = out.replace(/!?\[([^\]]*)\]\(\s*([^)]*)\)/g, (_, label, url) => {
+      const compactUrl = url.replace(/\s+/g, "").toLowerCase();
+      if (/^(?:javascript|vbscript|data):/.test(compactUrl)) {
+        return `${label || "link"} (blocked-link)`;
+      }
+      return `${label} (${url.replace(/[()]/g, "")})`;
+    });
+    out = out.replace(/\b(?:javascript|vbscript|data)\s*:/gi, "blocked-scheme:");
+    out = out.replace(/(^|\s)#+\s+/g, "$1");
+    out = out.replace(/`{3,}|~{3,}/g, "'");
+    return out.replace(/\s{2,}/g, " ").trim();
   }
 
   function sanitizeConfig(raw) {
-    const topic = String(raw?.topic ?? "").trim();
+    const topic = sanitizeText(raw?.topic, { singleLine: true });
     const lang = VALID_LANGS.has(raw?.lang) ? raw.lang : "ZH";
     const level = VALID_LEVELS.has(raw?.level) ? raw.level : "Practitioner";
     const focus = VALID_FOCUSES.has(raw?.focus) ? raw.focus : "Mental Model";
-    const context = String(raw?.context ?? "").trim();
+    const context = sanitizeText(raw?.context, { singleLine: false });
     return { topic, lang, level, focus, context };
   }
 
   function validateInput(raw) {
     const cfg = sanitizeConfig(raw);
+    const topicLen = codePointLength(cfg.topic);
+    const contextLen = codePointLength(cfg.context);
     if (!cfg.topic) {
       return {
         ok: false,
@@ -277,20 +348,20 @@
         isPartial: true,
       };
     }
-    if (cfg.topic.length > MAX_TOPIC_LENGTH) {
+    if (topicLen > MAX_TOPIC_LENGTH) {
       return {
         ok: false,
         code: "TOPIC_TOO_LONG",
-        error: `主题名称超过 ${MAX_TOPIC_LENGTH} 字符上限（当前 ${cfg.topic.length} 字符），请精简为核心领域名称后再生成。你的草稿已完整保留。`,
+        error: `主题名称超过 ${MAX_TOPIC_LENGTH} 字符上限（当前 ${topicLen} 字符），请精简为核心领域名称后再生成。你的草稿已完整保留。`,
         normalized: cfg,
         isPartial: !cfg.context,
       };
     }
-    if (cfg.context.length > MAX_CONTEXT_LENGTH) {
+    if (contextLen > MAX_CONTEXT_LENGTH) {
       return {
         ok: false,
         code: "CONTEXT_TOO_LONG",
-        error: `场景约束说明超过 ${MAX_CONTEXT_LENGTH} 字符上限（当前 ${cfg.context.length} 字符），请精简后再生成。你的草稿已完整保留。`,
+        error: `场景约束说明超过 ${MAX_CONTEXT_LENGTH} 字符上限（当前 ${contextLen} 字符），请精简后再生成。你的草稿已完整保留。`,
         normalized: cfg,
         isPartial: false,
       };
@@ -306,13 +377,15 @@
 
   function buildLearningMapPrompt(rawConfig) {
     const cfg = sanitizeConfig(rawConfig);
-    const topic = cfg.topic || "{工具 / 技术 / 学科 / 方法论 / 领域}";
+    const safeTopic = sanitizeMarkdownText(cfg.topic);
+    const safeContext = sanitizeMarkdownText(cfg.context);
+    const topic = safeTopic || "{工具 / 技术 / 学科 / 方法论 / 领域}";
     const levelInfo = LEVEL_PROFILES[cfg.level];
     const focusInfo = FOCUS_PROFILES[cfg.focus];
 
     if (cfg.lang === "EN") {
-      const contextLine = cfg.context
-        ? `\nPersonal context & constraints: ${cfg.context}\n`
+      const contextLine = safeContext
+        ? `\nPersonal context & constraints: ${safeContext}\n`
         : "\nPersonal context & constraints: General AI-delegation workflow (no extra custom constraints supplied).\n";
       return [
         "# AI Era Learning Map Generator",
@@ -382,8 +455,8 @@
       ].join("\n");
     }
 
-    const contextBlock = cfg.context
-      ? `\n- 补充背景与约束：${cfg.context}`
+    const contextBlock = safeContext
+      ? `\n- 补充背景与约束：${safeContext}`
       : "\n- 补充背景与约束：通用 AI 委派场景（未填写特定约束，请优先覆盖高频通用决策边界）";
 
     return [
@@ -681,20 +754,21 @@
   }
 
   function truncateLabel(text, maxChars) {
-    const clean = String(text ?? "").trim();
-    if (clean.length <= maxChars) return clean;
-    return `${clean.slice(0, Math.max(1, maxChars - 1))}…`;
+    const clean = sanitizeText(text, { singleLine: true });
+    const cps = Array.from(clean);
+    if (cps.length <= maxChars) return clean;
+    return `${cps.slice(0, Math.max(1, maxChars - 1)).join("")}…`;
   }
 
   function createSvgNode(doc, tag, attrs, textContent) {
     const el = doc.createElementNS(SVG_NS, tag);
     if (attrs) {
       for (const [k, v] of Object.entries(attrs)) {
-        el.setAttribute(k, String(v));
+        el.setAttribute(k, sanitizeSurrogates(stripXmlControlChars(v)));
       }
     }
     if (textContent !== undefined) {
-      el.textContent = String(textContent);
+      el.textContent = sanitizeSurrogates(stripXmlControlChars(textContent));
     }
     return el;
   }
@@ -1015,7 +1089,7 @@
   }
 
   function escapeXml(str) {
-    return String(str ?? "")
+    return sanitizeSurrogates(stripXmlControlChars(str))
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -1052,11 +1126,11 @@
   function encodeStateHash(rawConfig) {
     const cfg = sanitizeConfig(rawConfig);
     const params = new URLSearchParams();
-    if (cfg.topic) params.set("topic", clampText(cfg.topic, MAX_TOPIC_LENGTH));
+    if (cfg.topic) params.set("topic", clampText(cfg.topic, MAX_TOPIC_LENGTH, { singleLine: true }));
     params.set("lang", cfg.lang);
     params.set("level", cfg.level);
     params.set("focus", cfg.focus);
-    if (cfg.context) params.set("context", clampText(cfg.context, MAX_CONTEXT_LENGTH));
+    if (cfg.context) params.set("context", clampText(cfg.context, MAX_CONTEXT_LENGTH, { singleLine: false }));
     return `#${params.toString()}`;
   }
 
@@ -1065,17 +1139,17 @@
     if (!raw || !raw.includes("=")) return null;
     const params = new URLSearchParams(raw);
     if (!params.has("topic")) return null;
-    const rawTopic = params.get("topic") ?? "";
-    const rawContext = params.get("context") ?? "";
+    const rawTopic = sanitizeText(params.get("topic") ?? "", { singleLine: true });
+    const rawContext = sanitizeText(params.get("context") ?? "", { singleLine: false });
     const wasTruncated =
-      rawTopic.trim().length > MAX_TOPIC_LENGTH ||
-      rawContext.trim().length > MAX_CONTEXT_LENGTH;
+      codePointLength(rawTopic) > MAX_TOPIC_LENGTH ||
+      codePointLength(rawContext) > MAX_CONTEXT_LENGTH;
     const cfg = sanitizeConfig({
-      topic: clampText(rawTopic, MAX_TOPIC_LENGTH),
+      topic: clampText(rawTopic, MAX_TOPIC_LENGTH, { singleLine: true }),
       lang: params.get("lang"),
       level: params.get("level"),
       focus: params.get("focus"),
-      context: clampText(rawContext, MAX_CONTEXT_LENGTH),
+      context: clampText(rawContext, MAX_CONTEXT_LENGTH, { singleLine: false }),
     });
     return { config: cfg, wasTruncated };
   }
@@ -1295,12 +1369,12 @@
     }
 
     function updateCharCounters() {
-      const tLen = topicInput.value.length;
+      const tLen = codePointLength(topicInput.value);
       topicCounter.textContent = `${tLen} / ${MAX_TOPIC_LENGTH}`;
       topicCounter.classList.toggle("is-near-limit", tLen >= 95 && tLen < MAX_TOPIC_LENGTH);
       topicCounter.classList.toggle("is-at-limit", tLen >= MAX_TOPIC_LENGTH);
 
-      const cLen = contextInput.value.length;
+      const cLen = codePointLength(contextInput.value);
       contextCounter.textContent = `${cLen} / ${MAX_CONTEXT_LENGTH}`;
       contextCounter.classList.toggle("is-near-limit", cLen >= 320 && cLen < MAX_CONTEXT_LENGTH);
       contextCounter.classList.toggle("is-at-limit", cLen >= MAX_CONTEXT_LENGTH);
@@ -1730,10 +1804,10 @@
 
     downloadMdBtn?.addEventListener("click", () => {
       if (!currentGenerated) return;
-      const slug = currentGenerated.config.topic
+      const cleanSlug = currentGenerated.config.topic
         .replace(/[^\w\u4e00-\u9fff-]+/g, "-")
-        .replace(/^-+|-+$/g, "")
-        .slice(0, 48) || "learning-map";
+        .replace(/^-+|-+$/g, "");
+      const slug = Array.from(cleanSlug).slice(0, 48).join("") || "learning-map";
       triggerDownload(
         `${slug}-learning-map.md`,
         currentGenerated.promptText,
@@ -1743,10 +1817,10 @@
 
     downloadSvgBtn?.addEventListener("click", () => {
       if (!currentGenerated) return;
-      const slug = currentGenerated.config.topic
+      const cleanSlug = currentGenerated.config.topic
         .replace(/[^\w\u4e00-\u9fff-]+/g, "-")
-        .replace(/^-+|-+$/g, "")
-        .slice(0, 48) || "learning-map";
+        .replace(/^-+|-+$/g, "");
+      const slug = Array.from(cleanSlug).slice(0, 48).join("") || "learning-map";
       let svgText = "";
       const liveSvg = svgPreviewBox?.querySelector("svg");
       if (liveSvg && typeof XMLSerializer !== "undefined") {
@@ -1916,6 +1990,11 @@
     MAX_CONTEXT_LENGTH,
     STARTER_TOPICS,
     ATLAS_CATALOG,
+    stripXmlControlChars,
+    sanitizeSurrogates,
+    sanitizeMarkdownText,
+    clampText,
+    truncateLabel,
     validateInput,
     buildLearningMapPrompt,
     buildBlueprintData,
