@@ -1,0 +1,46 @@
+# AI Era Learning Map Generator
+
+> Zero-CDN, 100% offline-ready interactive 10-section Mental Model & World Model Learning Map Generator and 15-Map Multi-Model Showcase Hub.
+
+Canonical URL: https://shengdabai.github.io/AI-Learning-Map-Generator/
+Contact: tony@zturnsgo.com
+Website: https://zturnsgo.com
+
+## Purpose
+Instead of memorizing fragile CLI syntax, menus, or step-by-step operations that AI can execute directly, this atlas helps learners build durable Mental Models, World Models, Decision Maps, Search Space Expansion, Ecosystem Positioning, Transferable Principles, Minimum Mental Models, and Misconception Flips across any domain.
+
+## Interactive Tool & Hub
+- [AI Learning Map Generator & 15-Map Atlas Hub](https://shengdabai.github.io/AI-Learning-Map-Generator/): Interactive 10-section prompt & visual blueprint generator (ZH/EN, Beginner/Practitioner/Builder, Mental Model/System Architecture/30-Day Mastery Plan) with Markdown export, standalone offline SVG blueprint card download, URL hash sharing, and filterable 15-map catalog.
+
+## Comparison Report & Prompt Templates
+- [15-Map Comprehensive Comparison Report (HTML)](https://shengdabai.github.io/AI-Learning-Map-Generator/00-%E5%8D%81%E4%BA%94%E4%BB%BDHTML%E5%85%A8%E9%9D%A2%E5%AF%B9%E6%AF%94%E6%8A%A5%E5%91%8A.html)
+- [15-Map Comprehensive Comparison Report (Markdown)](https://shengdabai.github.io/AI-Learning-Map-Generator/00-%E5%8D%81%E4%BA%94%E4%BB%BDHTML%E5%85%A8%E9%9D%A2%E5%AF%B9%E6%AF%94%E6%8A%A5%E5%91%8A.md)
+- [10-Section Chinese Prompt Template](https://shengdabai.github.io/AI-Learning-Map-Generator/%7Btool-or-domain%7D-2026-07-29-mindset.zh.md)
+- [10-Section English Prompt Template](https://shengdabai.github.io/AI-Learning-Map-Generator/%7Btool-or-domain%7D-2026-07-29-mindset.en.md)
+
+## Topic 01: Command Line Fundamentals (CLI)
+- [CLI Fundamentals — Codex CLI (Recommended Primary)](https://shengdabai.github.io/AI-Learning-Map-Generator/01-%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%B7%A5%E5%85%B7%E5%9F%BA%E7%A1%80-%E6%9D%A5%E6%BA%90-Codex-CLI.html)
+- [CLI Fundamentals — ChatGPT Client](https://shengdabai.github.io/AI-Learning-Map-Generator/01-%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%B7%A5%E5%85%B7%E5%9F%BA%E7%A1%80-%E6%9D%A5%E6%BA%90-ChatGPT%E5%AE%A2%E6%88%B7%E7%AB%AF.html)
+- [CLI Fundamentals — Claude Code](https://shengdabai.github.io/AI-Learning-Map-Generator/01-%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%B7%A5%E5%85%B7%E5%9F%BA%E7%A1%80-%E6%9D%A5%E6%BA%90-Claude-Code.html)
+- [CLI Fundamentals — Gemini 3.6 Flash](https://shengdabai.github.io/AI-Learning-Map-Generator/01-%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%B7%A5%E5%85%B7%E5%9F%BA%E7%A1%80-%E6%9D%A5%E6%BA%90-Gemini-3.6-Flash.html)
+- [CLI Fundamentals — Gemini 3.1 Pro](https://shengdabai.github.io/AI-Learning-Map-Generator/01-%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%B7%A5%E5%85%B7%E5%9F%BA%E7%A1%80-%E6%9D%A5%E6%BA%90-Gemini-3.1-Pro.html)
+
+## Topic 02: Claude CLI Core Parameters
+- [Claude CLI Parameters — Codex CLI (Recommended Primary)](https://shengdabai.github.io/AI-Learning-Map-Generator/02-Claude%E5%91%BD%E4%BB%A4%E9%87%8D%E8%A6%81%E5%8F%82%E6%95%B0-%E6%9D%A5%E6%BA%90-Codex-CLI.html)
+- [Claude CLI Parameters — ChatGPT Client](https://shengdabai.github.io/AI-Learning-Map-Generator/02-Claude%E5%91%BD%E4%BB%A4%E9%87%8D%E8%A6%81%E5%8F%82%E6%95%B0-%E6%9D%A5%E6%BA%90-ChatGPT%E5%AE%A2%E6%88%B7%E7%AB%AF.html)
+- [Claude CLI Parameters — Claude Code](https://shengdabai.github.io/AI-Learning-Map-Generator/02-Claude%E5%91%BD%E4%BB%A4%E9%87%8D%E8%A6%81%E5%8F%82%E6%95%B0-%E6%9D%A5%E6%BA%90-Claude-Code.html)
+- [Claude CLI Parameters — Gemini 3.6 Flash](https://shengdabai.github.io/AI-Learning-Map-Generator/02-Claude%E5%91%BD%E4%BB%A4%E9%87%8D%E8%A6%81%E5%8F%82%E6%95%B0-%E6%9D%A5%E6%BA%90-Gemini-3.6-Flash.html)
+- [Claude CLI Parameters — Gemini 3.1 Pro](https://shengdabai.github.io/AI-Learning-Map-Generator/02-Claude%E5%91%BD%E4%BB%A4%E9%87%8D%E8%A6%81%E5%8F%82%E6%95%B0-%E6%9D%A5%E6%BA%90-Gemini-3.1-Pro.html)
+
+## Topic 03: Git Version Control
+- [Git Version Control — Codex CLI (Recommended Primary)](https://shengdabai.github.io/AI-Learning-Map-Generator/03-Git%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6-%E6%9D%A5%E6%BA%90-Codex-CLI.html)
+- [Git Version Control — ChatGPT Client](https://shengdabai.github.io/AI-Learning-Map-Generator/03-Git%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6-%E6%9D%A5%E6%BA%90-ChatGPT%E5%AE%A2%E6%88%B7%E7%AB%AF.html)
+- [Git Version Control — Claude Code](https://shengdabai.github.io/AI-Learning-Map-Generator/03-Git%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6-%E6%9D%A5%E6%BA%90-Claude-Code.html)
+- [Git Version Control — Gemini 3.6 Flash](https://shengdabai.github.io/AI-Learning-Map-Generator/03-Git%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6-%E6%9D%A5%E6%BA%90-Gemini-3.6-Flash.html)
+- [Git Version Control — Gemini 3.1 Pro](https://shengdabai.github.io/AI-Learning-Map-Generator/03-Git%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6-%E6%9D%A5%E6%BA%90-Gemini-3.1-Pro.html)
+
+## Related Offerings (zturnsgo.com)
+- Business Chinese Scenario Lesson ($119): https://zturnsgo.com/?utm_source=ai-learning-map&utm_medium=tool&utm_campaign=hub#business-chinese-lesson
+- Corporate Briefing ($490): https://zturnsgo.com/?utm_source=ai-learning-map&utm_medium=tool&utm_campaign=hub#corporate-briefing
+- School Trial-Loss Audit ($79): https://zturnsgo.com/?utm_source=ai-learning-map&utm_medium=tool&utm_campaign=hub#school-trial-loss-audit
+- Waffo Digital Productivity & Study Packs: https://zturnsgo.com/?utm_source=ai-learning-map&utm_medium=tool&utm_campaign=hub#waffo-study-packs

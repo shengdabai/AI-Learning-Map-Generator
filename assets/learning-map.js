@@ -9,8 +9,9 @@
 
   const updateProgress = () => {
     const scrollable = root.scrollHeight - root.clientHeight;
-    const progress = scrollable > 0 ? (root.scrollTop / scrollable) * 100 : 0;
-    root.style.setProperty("--reading-progress", `${Math.min(100, Math.max(0, progress))}%`);
+    const clamped = scrollable > 0 ? Math.min(100, Math.max(0, (root.scrollTop / scrollable) * 100)) : 0;
+    root.style.setProperty("--reading-progress", `${clamped}%`);
+    root.style.setProperty("--reading-progress-scale", String(clamped / 100));
   };
 
   const setCurrent = (id) => {

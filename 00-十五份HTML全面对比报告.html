@@ -14,7 +14,7 @@
       --chat-soft:#ead1c7;--claude-soft:#c9ddd7;--codex-soft:#ced8e7;--gemini-soft:#e6d5ae;--gemini31-soft:#ddd3e1;
       --serif:"Songti SC","STSong",Georgia,serif;
       --sans:"Avenir Next","PingFang SC","Hiragino Sans GB",sans-serif;
-      --tap-min:2rem;
+      --tap-min:2.75rem;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
@@ -23,6 +23,8 @@
       background-size:100% 30px;font:16px/1.75 var(--sans)}
     a{color:inherit;text-underline-offset:.2em}
     a:focus-visible,summary:focus-visible{outline:3px solid var(--codex);outline-offset:4px}
+    .skip-link{position:fixed;z-index:200;top:.6rem;left:.6rem;padding:.55rem .85rem;color:var(--paper);background:var(--ink);transform:translateY(-180%);text-decoration:none}
+    .skip-link:focus{transform:translateY(0)}
     .top{position:sticky;z-index:20;top:0;border-bottom:1px solid var(--line);background:rgb(241 234 220/.94);backdrop-filter:blur(12px)}
     .top-inner{display:flex;align-items:center;justify-content:space-between;width:min(94vw,1380px);min-height:4.5rem;margin:auto;gap:1rem}
     .brand{font-family:var(--serif);font-weight:700;text-decoration:none}
@@ -34,7 +36,7 @@
     .kicker,.label{font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
     .kicker{display:inline-block;padding-bottom:.45rem;border-bottom:2px solid var(--ink)}
     h1,h2,.thesis{font-family:var(--serif)}
-    h1{max-width:10ch;margin:1.5rem 0;font-size:clamp(3.2rem,8vw,7rem);font-weight:600;letter-spacing:-.055em;line-height:.96}
+    h1{max-width:10ch;margin:1.5rem 0;font-size:clamp(3.2rem,8vw,7rem);font-weight:600;letter-spacing:-.055em;line-height:1.35}
     .lede{max-width:43rem;color:var(--muted);font-size:clamp(1.05rem,1.8vw,1.35rem)}
     .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3.5rem;border-top:1px solid var(--line)}
     .stat{padding:1.1rem 1rem 0;border-right:1px solid var(--line)}
@@ -42,7 +44,7 @@
     section{padding:clamp(4.5rem,8vw,7.5rem) 0;border-bottom:1px solid var(--line)}
     .section-head{display:grid;grid-template-columns:4rem 1fr;margin-bottom:2.5rem;gap:1rem}
     .num{color:var(--muted);font:2rem var(--serif)}
-    h2{max-width:19ch;margin:0 0 .45rem;font-size:clamp(2rem,4vw,3.8rem);font-weight:600;letter-spacing:-.035em;line-height:1.1}
+    h2{max-width:19ch;margin:0 0 .45rem;font-size:clamp(2rem,4vw,3.8rem);font-weight:600;letter-spacing:-.035em;line-height:1.35}
     .intro{max-width:48rem;margin:0;color:var(--muted)}
     .verdict{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(1.5rem,4vw,4rem)}
     .thesis{margin:0;font-size:clamp(1.8rem,3.2vw,3rem);line-height:1.35}
@@ -93,18 +95,19 @@
     .note{color:var(--muted);font-size:.82rem}.footer{display:flex;justify-content:space-between;padding:2rem 0 4rem;gap:2rem;color:var(--muted);font-size:.78rem}
     @media(max-width:1050px){.sources{grid-template-columns:repeat(2,1fr)}.source,.source:nth-last-child(-n+2){grid-column:auto}.map{grid-template-columns:1fr}.cell,.cell:nth-child(6n){border-right:0}.cell.head{display:none}.cell.theme{padding-top:2rem;border-bottom:2px solid var(--ink)}}
     @media(max-width:900px){.sources,.links{grid-template-columns:1fr}.source{min-height:0}.verdict,.audit{grid-template-columns:1fr}.hero-stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.metrics{display:block;overflow-x:auto;white-space:nowrap}}
-    @media(max-width:560px){.top-inner{align-items:flex-start;flex-direction:column;padding:.75rem 0 .3rem}.top-inner,.wrap{width:calc(100% - 2rem)}nav{width:100%}h1{max-width:10ch;font-size:3rem;line-height:1}.hero-stats{grid-template-columns:1fr 1fr}.section-head{grid-template-columns:2.5rem 1fr}.bar{grid-template-columns:6.5rem 1fr 2.5rem}.footer{flex-direction:column}}
+    @media(max-width:560px){.top-inner{align-items:flex-start;flex-direction:column;padding:.75rem 0 .3rem}.top-inner,.wrap{width:calc(100% - 2rem)}nav{width:100%}h1{max-width:10ch;font-size:2.6rem;line-height:1.35}.hero-stats{grid-template-columns:1fr 1fr}.section-head{grid-template-columns:2.5rem 1fr}.bar{grid-template-columns:6.5rem 1fr 2.5rem}.footer{flex-direction:column}}
     @media(max-width:560px){.brand{display:flex;align-items:center;min-height:var(--tap-min)}p a{padding-block:calc(var(--tap-min)/3)}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
     @media print{.top{display:none}section{break-inside:avoid}.wrap{width:100%}}
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#top">跳到正文</a>
   <header class="top">
     <div class="top-inner">
       <a class="brand" href="#top">十五份学习地图 · 对比报告</a>
       <nav aria-label="报告目录">
-        <a href="#verdict">结论</a><a href="#sources">五种方式</a><a href="#themes">逐主题</a>
+        <a href="index.html">← 学习地图中心</a><a href="#verdict">结论</a><a href="#sources">五种方式</a><a href="#themes">逐主题</a>
         <a href="#audit">技术审计</a><a href="#files">十五份入口</a>
       </nav>
     </div>

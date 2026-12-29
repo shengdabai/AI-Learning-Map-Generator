@@ -1,39 +1,71 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
-import vm from 'node:vm';
 
-const pages = readdirSync('.').filter(name => name.endsWith('.html'))
-  .map(name => ({ name, html: readFileSync(name, 'utf8') }))
-  .filter(({ html }) => html.includes('cdn.jsdelivr.net/npm/mermaid@'));
+const htmlFiles = readdirSync('.').filter(name => name.endsWith('.html')).sort();
+const pages = htmlFiles.map(name => ({ name, html: readFileSync(name, 'utf8') }));
 
-test('all CDN Mermaid versions include the August 2026 security patches', () => {
-  assert.equal(pages.length, 6);
+const formerMermaidPages = [
+  '01-命令行工具基础-来源-Claude-Code.html',
+  '02-Claude命令重要参数-来源-Claude-Code.html',
+  '03-Git版本控制-来源-Claude-Code.html',
+  '01-命令行工具基础-来源-Gemini-3.1-Pro.html',
+  '02-Claude命令重要参数-来源-Gemini-3.1-Pro.html',
+  '03-Git版本控制-来源-Gemini-3.1-Pro.html',
+];
+
+test('zero external script src URLs across all 17 HTML files', () => {
+  assert.equal(pages.length, 17, `Expected 17 HTML pages, found ${pages.length}`);
   for (const { name, html } of pages) {
-    const match = html.match(/mermaid@(\d+)\.(\d+)\.(\d+)\//);
-    assert.ok(match, `${name}: pin an exact release`);
-    const [, major, minor, patch] = match.map(Number);
-    assert.ok((major === 10 && minor === 9 && patch >= 8)
-      || (major === 11 && (minor > 16 || (minor === 16 && patch >= 1))), name);
+    assert.doesNotMatch(
+      html,
+      /<script\b[^>]*\bsrc\s*=\s*["'](?:https?:)?\/\//i,
+      `${name}: must not load external script via CDN`
+    );
   }
 });
 
-test('Mermaid initializers keep strict security enabled', () => {
+test('zero external ESM imports across all 17 HTML files', () => {
   for (const { name, html } of pages) {
-    const script = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
-      .map(match => match[1]).find(code => code.includes('mermaid.initialize'));
-    let config;
-    vm.runInNewContext(script.replace(/^\s*import mermaid from [^;]+;/m, ''), {
-      mermaid: { initialize: value => { config = value; } },
-    });
-    assert.equal(config.securityLevel ?? 'strict', 'strict', name);
+    assert.doesNotMatch(
+      html,
+      /\bimport\b[\s\S]{0,160}?\bfrom\s*["'](?:https?:)?\/\//i,
+      `${name}: must not import external ESM modules`
+    );
   }
 });
 
-test('classic CDN scripts require SHA-384 integrity and anonymous CORS', () => {
-  for (const { name, html } of pages.filter(({ name }) => name.endsWith('Claude-Code.html'))) {
-    const tag = html.match(/<script\b[^>]*src="https:\/\/cdn\.jsdelivr\.net\/npm\/mermaid@[^>]+>/)?.[0];
-    assert.match(tag, /integrity="sha384-[A-Za-z0-9+/]{64}"/, name);
-    assert.match(tag, /crossorigin="anonymous"/, name);
+test('zero Google Fonts or external stylesheet CDN links across all 17 HTML files', () => {
+  for (const { name, html } of pages) {
+    assert.doesNotMatch(
+      html,
+      /<link\b[^>]*href\s*=\s*["']https?:\/\/(?:fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com)/i,
+      `${name}: must not load external fonts or CDN assets`
+    );
+    assert.doesNotMatch(
+      html,
+      /<link\b[^>]*rel\s*=\s*["']stylesheet["'][^>]*href\s*=\s*["'](?:https?:)?\/\//i,
+      `${name}: must not load external stylesheet`
+    );
+    assert.doesNotMatch(
+      html,
+      /cdn\.jsdelivr\.net/i,
+      `${name}: must not reference jsDelivr CDN`
+    );
+    assert.doesNotMatch(
+      html,
+      /国内网络/,
+      `${name}: remove obsolete network comment`
+    );
+  }
+});
+
+test('former Mermaid pages now render accessible offline inline SVG with collapsible source', () => {
+  for (const name of formerMermaidPages) {
+    const html = readFileSync(name, 'utf8');
+    assert.match(html, /<svg\b[^>]*role="img"/i, `${name}: missing accessible inline SVG`);
+    assert.match(html, /<title\b[^>]*>[^<]+<\/title>/i, `${name}: SVG missing <title>`);
+    assert.match(html, /<desc\b[^>]*>[^<]+<\/desc>/i, `${name}: SVG missing <desc>`);
+    assert.match(html, /<details\s+class="mermaid-source">/i, `${name}: missing collapsible Mermaid source fallback`);
   }
 });

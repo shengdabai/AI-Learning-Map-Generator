@@ -3,39 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Git 版本控制学习地图（Gemini 3.1 Pro 视觉摘要离线版）：三区流转、DAG 指针系统、决策图谱与可迁移原则。">
     <title>Git 版本控制 - 学习地图</title>
-    <!-- 字体表不阻塞首屏：国内网络访问 Google Fonts 常超时，原来的写法会一直白屏到请求失败；现在先用系统字体显示，字体到了再换上 -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet"></noscript>
-    <script type="module">
-      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10.9.8/dist/mermaid.esm.min.mjs';
-      mermaid.initialize({ startOnLoad: true, theme: 'dark', fontFamily: 'Inter' });
-    </script>
     <style>
         :root {
             --bg-color: #0d1117;
-            --card-bg: rgba(22, 27, 34, 0.6);
+            --card-bg: rgba(22, 27, 34, 0.78);
             --text-main: #c9d1d9;
             --text-muted: #8b949e;
             --accent: #2ea043;
             --accent-secondary: #f0883e;
-            --border: rgba(255, 255, 255, 0.1);
+            --border: rgba(255, 255, 255, 0.12);
+            --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+            --font-mono: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
         }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: 'Inter', system-ui, sans-serif;
+            font-family: var(--font-sans);
             background-color: var(--bg-color);
-            background-image: 
+            background-image:
                 radial-gradient(circle at 80% 20%, rgba(46, 160, 67, 0.08), transparent 30%),
                 radial-gradient(circle at 20% 80%, rgba(240, 136, 62, 0.08), transparent 30%);
             color: var(--text-main);
             margin: 0;
-            padding: 40px 20px;
+            padding: 24px 16px 48px;
             line-height: 1.7;
         }
+        :focus-visible {
+            outline: 3px solid var(--accent-secondary);
+            outline-offset: 3px;
+        }
+        .skip-link {
+            position: fixed;
+            z-index: 200;
+            top: 0.75rem;
+            left: 0.75rem;
+            padding: 0.65rem 1rem;
+            background: var(--accent);
+            color: #ffffff;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 8px;
+            transform: translateY(-200%);
+        }
+        .skip-link:focus { transform: translateY(0); }
+        .hub-bar {
+            max-width: 900px;
+            margin: 0 auto 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .hub-bar a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(22, 27, 34, 0.9);
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+        .hub-bar a:hover { border-color: var(--accent-secondary); color: var(--accent-secondary); }
         .container {
             max-width: 900px;
             margin: 0 auto;
-            padding: 50px;
+            padding: clamp(22px, 5vw, 50px);
             background: var(--card-bg);
             border-radius: 24px;
             backdrop-filter: blur(20px);
@@ -43,18 +83,20 @@
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
         }
         h1 {
-            font-size: 3rem;
+            font-size: clamp(1.9rem, 5vw, 3rem);
+            line-height: 1.35;
             text-align: center;
-            margin-bottom: 50px;
+            margin: 0 0 40px;
             background: linear-gradient(to right, var(--accent), var(--accent-secondary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             font-weight: 800;
         }
         h2 {
-            font-size: 1.8rem;
+            font-size: clamp(1.35rem, 3.6vw, 1.8rem);
+            line-height: 1.35;
             color: #fff;
-            margin-top: 50px;
+            margin-top: 48px;
             margin-bottom: 20px;
             border-bottom: 1px solid var(--border);
             padding-bottom: 10px;
@@ -65,32 +107,86 @@
         h2::before {
             content: '';
             display: inline-block;
+            flex: 0 0 12px;
             width: 12px;
             height: 12px;
             background: var(--accent);
             border-radius: 50%;
             box-shadow: 0 0 10px var(--accent);
         }
-        h3 { color: var(--accent); font-size: 1.3rem; margin-top: 30px;}
-        p { color: var(--text-muted); font-size: 1.05rem; }
-        .mermaid {
-            background: rgba(0, 0, 0, 0.4);
-            padding: 30px;
-            border-radius: 16px;
-            margin: 30px 0;
-            border: 1px solid var(--border);
-            display: flex;
-            justify-content: center;
+        h3 { color: var(--accent); font-size: 1.3rem; line-height: 1.4; margin-top: 30px; }
+        p { color: var(--text-muted); font-size: 1.02rem; }
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.9em;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2px 6px;
+            border-radius: 5px;
+            color: var(--accent-secondary);
+            overflow-wrap: anywhere;
         }
+        .diagram-figure {
+            background: rgba(8, 12, 18, 0.78);
+            padding: 18px;
+            border-radius: 16px;
+            margin: 28px 0;
+            border: 1px solid var(--border);
+            max-width: 100%;
+            min-width: 0;
+        }
+        .diagram-scroll {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+        .diagram-svg {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+        }
+        .diagram-figure figcaption {
+            margin-top: 10px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .mermaid-source {
+            margin-top: 12px;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+        .mermaid-source summary {
+            cursor: pointer;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            color: var(--accent-secondary);
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+        .mermaid-source pre {
+            margin: 8px 0 0;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 10px;
+            overflow-x: auto;
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            line-height: 1.55;
+        }
+        .mermaid-source pre code { background: none; padding: 0; color: inherit; }
         .card-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
             gap: 20px;
             margin: 20px 0;
         }
         .card {
+            min-width: 0;
             background: rgba(255, 255, 255, 0.03);
-            padding: 25px;
+            padding: 22px;
             border-radius: 12px;
             border: 1px solid var(--border);
             transition: transform 0.3s ease, border-color 0.3s ease;
@@ -99,18 +195,18 @@
             transform: translateY(-5px);
             border-color: var(--accent);
         }
-        .card strong { color: #fff; display: block; margin-bottom: 10px; font-size: 1.1rem; }
+        .card strong { color: #fff; display: block; margin-bottom: 10px; font-size: 1.08rem; }
         .summary-box {
             background: linear-gradient(135deg, rgba(46, 160, 67, 0.1), rgba(240, 136, 62, 0.1));
             border: 1px solid var(--accent);
-            padding: 40px;
+            padding: clamp(24px, 4vw, 40px);
             border-radius: 16px;
             text-align: center;
-            margin-top: 60px;
-            font-size: 1.2rem;
+            margin-top: 56px;
+            font-size: 1.12rem;
         }
         .summary-box .highlight-text {
-            font-size: 1.5rem;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
             color: #fff;
             font-weight: 700;
             display: block;
@@ -129,10 +225,22 @@
             left: 0;
             color: var(--accent);
         }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="container">
+    <a class="skip-link" href="#main">跳到正文</a>
+    <nav class="hub-bar" aria-label="站点导航">
+        <a href="index.html">← 返回学习地图中心</a>
+        <a href="00-十五份HTML全面对比报告.html">十五份对比报告</a>
+    </nav>
+    <main id="main" class="container">
         <h1>Git 版本控制 (Version Control)</h1>
 
         <h2>1. Essence (本质)</h2>
@@ -153,35 +261,140 @@
 
         <h2>2. World Model (世界模型)</h2>
         <p>在 Git 的世界里，有三个核心的“空间”和不可变的历史“快照”。</p>
-        <div class="mermaid">
-            graph LR
-                Working["Working Directory<br>(你在编辑的文件)"] -->|Stage| Staging["Staging Area / Index<br>(等待打包的草稿箱)"]
-                Staging -->|Commit| LocalRepo["Local Repository<br>(不可变的历史快照)"]
-                LocalRepo -->|Push| Remote["Remote Repository<br>(协作中心站)"]
-                Remote -->|Fetch / Pull| LocalRepo
-                LocalRepo -->|Checkout| Working
-        </div>
+        <figure class="diagram-figure">
+            <div class="diagram-scroll">
+                <svg class="diagram-svg" viewBox="0 0 780 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="git-world-title git-world-desc">
+                    <title id="git-world-title">Git 四空间状态流转图</title>
+                    <desc id="git-world-desc">Working Directory 经 Stage 进入 Staging Area，经 Commit 写入 Local Repository，经 Push 同步到 Remote Repository；Remote 可 Fetch/Pull 回本地，Local 可 Checkout 回工作区。</desc>
+                    <defs>
+                        <marker id="git-arrow-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+                        </marker>
+                        <marker id="git-arrow-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f0883e"/>
+                        </marker>
+                    </defs>
+                    <rect x="6" y="6" width="768" height="208" rx="14" fill="#0d1117" stroke="rgba(255,255,255,0.12)"/>
+
+                    <rect x="20" y="60" width="156" height="66" rx="10" fill="#161b22" stroke="#79c0ff" stroke-width="2"/>
+                    <text x="98" y="88" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Working Directory</text>
+                    <text x="98" y="109" text-anchor="middle" fill="#8b949e" font-size="11">你在编辑的文件</text>
+
+                    <rect x="216" y="60" width="156" height="66" rx="10" fill="#161b22" stroke="#f0883e" stroke-width="2"/>
+                    <text x="294" y="88" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Staging / Index</text>
+                    <text x="294" y="109" text-anchor="middle" fill="#8b949e" font-size="11">等待打包的草稿箱</text>
+
+                    <rect x="412" y="60" width="156" height="66" rx="10" fill="#112819" stroke="#3fb950" stroke-width="2.2"/>
+                    <text x="490" y="88" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Local Repository</text>
+                    <text x="490" y="109" text-anchor="middle" fill="#7ee787" font-size="11">不可变的历史快照</text>
+
+                    <rect x="608" y="60" width="152" height="66" rx="10" fill="#251a14" stroke="#f0883e" stroke-width="2"/>
+                    <text x="684" y="88" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Remote Repo</text>
+                    <text x="684" y="109" text-anchor="middle" fill="#f0883e" font-size="11">协作中心站</text>
+
+                    <line x1="176" y1="93" x2="213" y2="93" stroke="#3fb950" stroke-width="2" marker-end="url(#git-arrow-g)"/>
+                    <text x="195" y="82" text-anchor="middle" fill="#7ee787" font-size="11">Stage</text>
+
+                    <line x1="372" y1="93" x2="409" y2="93" stroke="#3fb950" stroke-width="2" marker-end="url(#git-arrow-g)"/>
+                    <text x="391" y="82" text-anchor="middle" fill="#7ee787" font-size="11">Commit</text>
+
+                    <line x1="568" y1="84" x2="605" y2="84" stroke="#3fb950" stroke-width="2" marker-end="url(#git-arrow-g)"/>
+                    <text x="587" y="73" text-anchor="middle" fill="#7ee787" font-size="11">Push</text>
+
+                    <path d="M 608 110 L 571 110" fill="none" stroke="#f0883e" stroke-width="2" marker-end="url(#git-arrow-o)"/>
+                    <text x="590" y="144" text-anchor="middle" fill="#f0883e" font-size="11">Fetch / Pull</text>
+
+                    <path d="M 490 126 Q 490 184 294 184 Q 98 184 98 130" fill="none" stroke="#f0883e" stroke-width="1.9" stroke-dasharray="6,4" marker-end="url(#git-arrow-o)"/>
+                    <text x="294" y="176" text-anchor="middle" fill="#f0883e" font-size="11.5">Checkout (恢复快照到工作区)</text>
+                </svg>
+            </div>
+            <figcaption>图 1 · Git 工作区 / 暂存区 / 本地仓库 / 远程仓库流转图</figcaption>
+            <details class="mermaid-source">
+                <summary>查看原始 Mermaid 源码</summary>
+                <pre><code>graph LR
+    Working["Working Directory (你在编辑的文件)"] --&gt;|Stage| Staging["Staging Area / Index (等待打包的草稿箱)"]
+    Staging --&gt;|Commit| LocalRepo["Local Repository (不可变的历史快照)"]
+    LocalRepo --&gt;|Push| Remote["Remote Repository (协作中心站)"]
+    Remote --&gt;|Fetch / Pull| LocalRepo
+    LocalRepo --&gt;|Checkout| Working</code></pre>
+            </details>
+        </figure>
         <ul>
             <li><strong>Objects (对象):</strong> Blob (文件内容), Tree (目录结构), Commit (特定时间的全局快照)。</li>
-            <li><strong>State changes (状态流转):</strong> 未修改 -> 已修改(Working) -> 已暂存(Staging) -> 已提交(Committed)。</li>
+            <li><strong>State changes (状态流转):</strong> 未修改 -&gt; 已修改(Working) -&gt; 已暂存(Staging) -&gt; 已提交(Committed)。</li>
         </ul>
 
         <h2>3. Concept Map (概念图谱)</h2>
-        <div class="mermaid">
-            mindmap
-              root((Git 核心基石))
-                图结构
-                  DAG (有向无环图)
-                  Commit (历史的节点)
-                指针系统
-                  Branch (可移动的贴纸)
-                  HEAD (当前你所在的位置)
-                  Tag (不可移动的里程碑)
-                协作层
-                  Remote (远端镜像)
-                  Merge (历史交汇)
-                  Rebase (改写历史轨迹)
-        </div>
+        <figure class="diagram-figure">
+            <div class="diagram-scroll">
+                <svg class="diagram-svg" viewBox="0 0 780 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="git-mind-title git-mind-desc">
+                    <title id="git-mind-title">Git 核心基石三层思维导图</title>
+                    <desc id="git-mind-desc">Git 核心基石包含图结构（DAG、Commit）、指针系统（Branch、HEAD、Tag）和协作层（Remote、Merge、Rebase）。</desc>
+                    <rect x="6" y="6" width="768" height="284" rx="14" fill="#0d1117" stroke="rgba(255,255,255,0.12)"/>
+
+                    <ellipse cx="116" cy="148" rx="86" ry="36" fill="#112819" stroke="#3fb950" stroke-width="2.4"/>
+                    <text x="116" y="144" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">Git 核心基石</text>
+                    <text x="116" y="163" text-anchor="middle" fill="#7ee787" font-size="11">Graph &amp; Pointers</text>
+
+                    <path d="M 202 134 C 240 134 240 56 280 56" fill="none" stroke="#3fb950" stroke-width="2"/>
+                    <path d="M 202 148 L 280 148" fill="none" stroke="#f0883e" stroke-width="2"/>
+                    <path d="M 202 162 C 240 162 240 240 280 240" fill="none" stroke="#79c0ff" stroke-width="2"/>
+
+                    <rect x="280" y="34" width="114" height="44" rx="10" fill="#112819" stroke="#3fb950" stroke-width="2"/>
+                    <text x="337" y="61" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">图结构</text>
+
+                    <rect x="280" y="126" width="114" height="44" rx="10" fill="#2b1b11" stroke="#f0883e" stroke-width="2"/>
+                    <text x="337" y="153" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">指针系统</text>
+
+                    <rect x="280" y="218" width="114" height="44" rx="10" fill="#132238" stroke="#79c0ff" stroke-width="2"/>
+                    <text x="337" y="245" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">协作层</text>
+
+                    <line x1="394" y1="56" x2="438" y2="42" stroke="#3fb950" stroke-width="1.6"/>
+                    <line x1="394" y1="56" x2="438" y2="70" stroke="#3fb950" stroke-width="1.6"/>
+                    <rect x="438" y="28" width="312" height="25" rx="6" fill="#161b22" stroke="rgba(63,185,80,0.45)"/>
+                    <text x="450" y="44" fill="#E6EDF3" font-size="12">DAG · 有向无环历史快照图</text>
+                    <rect x="438" y="57" width="312" height="25" rx="6" fill="#161b22" stroke="rgba(63,185,80,0.45)"/>
+                    <text x="450" y="73" fill="#E6EDF3" font-size="12">Commit · 不可变的历史节点</text>
+
+                    <line x1="394" y1="148" x2="438" y2="122" stroke="#f0883e" stroke-width="1.6"/>
+                    <line x1="394" y1="148" x2="438" y2="148" stroke="#f0883e" stroke-width="1.6"/>
+                    <line x1="394" y1="148" x2="438" y2="174" stroke="#f0883e" stroke-width="1.6"/>
+                    <rect x="438" y="109" width="312" height="24" rx="6" fill="#161b22" stroke="rgba(240,136,62,0.45)"/>
+                    <text x="450" y="125" fill="#E6EDF3" font-size="12">Branch · 可移动的便利贴指针</text>
+                    <rect x="438" y="136" width="312" height="24" rx="6" fill="#161b22" stroke="rgba(240,136,62,0.45)"/>
+                    <text x="450" y="152" fill="#E6EDF3" font-size="12">HEAD · 当前所处位置的指针</text>
+                    <rect x="438" y="163" width="312" height="24" rx="6" fill="#161b22" stroke="rgba(240,136,62,0.45)"/>
+                    <text x="450" y="179" fill="#E6EDF3" font-size="12">Tag · 不可移动的发布里程碑</text>
+
+                    <line x1="394" y1="240" x2="438" y2="214" stroke="#79c0ff" stroke-width="1.6"/>
+                    <line x1="394" y1="240" x2="438" y2="240" stroke="#79c0ff" stroke-width="1.6"/>
+                    <line x1="394" y1="240" x2="438" y2="266" stroke="#79c0ff" stroke-width="1.6"/>
+                    <rect x="438" y="201" width="312" height="24" rx="6" fill="#161b22" stroke="rgba(121,192,255,0.45)"/>
+                    <text x="450" y="217" fill="#E6EDF3" font-size="12">Remote · 远端协作镜像仓库</text>
+                    <rect x="438" y="228" width="312" height="24" rx="6" fill="#161b22" stroke="rgba(121,192,255,0.45)"/>
+                    <text x="450" y="244" fill="#E6EDF3" font-size="12">Merge · 保留完整分叉的历史交汇</text>
+                    <rect x="438" y="255" width="312" height="24" rx="6" fill="#161b22" stroke="rgba(121,192,255,0.45)"/>
+                    <text x="450" y="271" fill="#E6EDF3" font-size="12">Rebase · 线性整理局部历史轨迹</text>
+                </svg>
+            </div>
+            <figcaption>图 2 · Git 图结构 / 指针系统 / 协作层概念图谱</figcaption>
+            <details class="mermaid-source">
+                <summary>查看原始 Mermaid 源码</summary>
+                <pre><code>mindmap
+  root((Git 核心基石))
+    图结构
+      DAG (有向无环图)
+      Commit (历史的节点)
+    指针系统
+      Branch (可移动的贴纸)
+      HEAD (当前你所在的位置)
+      Tag (不可移动的里程碑)
+    协作层
+      Remote (远端镜像)
+      Merge (历史交汇)
+      Rebase (改写历史轨迹)</code></pre>
+            </details>
+        </figure>
         <div class="card-grid">
             <div class="card">
                 <strong>Commit (提交快照)</strong>
@@ -214,13 +427,49 @@
         </ul>
 
         <h2>6. Ecosystem (生态系统)</h2>
-        <div class="mermaid">
-            graph TD
-                Git[Git 核心引擎] --> Platforms[托管平台: GitHub, GitLab]
-                Platforms --> CICD[CI/CD 流水线: 自动化测试与部署]
-                Platforms --> CodeReview[Pull Requests / Code Review]
-                Git --> UI[图形界面: SourceTree, GitKraken]
-        </div>
+        <figure class="diagram-figure">
+            <div class="diagram-scroll">
+                <svg class="diagram-svg" viewBox="0 0 780 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="git-eco-title git-eco-desc">
+                    <title id="git-eco-title">Git 生态系统架构图</title>
+                    <desc id="git-eco-desc">Git 核心引擎向上连接代码托管平台（GitHub、GitLab）与图形界面（SourceTree、GitKraken）；托管平台进一步驱动 CI/CD 流水线与 Pull Requests 代码评审。</desc>
+                    <defs>
+                        <marker id="git-eco-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+                        </marker>
+                    </defs>
+                    <rect x="6" y="6" width="768" height="208" rx="14" fill="#0d1117" stroke="rgba(255,255,255,0.12)"/>
+
+                    <rect x="295" y="22" width="190" height="48" rx="10" fill="#112819" stroke="#3fb950" stroke-width="2.2"/>
+                    <text x="390" y="51" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">Git 核心引擎</text>
+
+                    <rect x="96" y="102" width="236" height="46" rx="10" fill="#161b22" stroke="#79c0ff" stroke-width="2"/>
+                    <text x="214" y="130" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">托管平台: GitHub, GitLab</text>
+
+                    <rect x="466" y="102" width="240" height="46" rx="10" fill="#161b22" stroke="#f0883e" stroke-width="2"/>
+                    <text x="586" y="130" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">图形界面: SourceTree, GitKraken</text>
+
+                    <rect x="24" y="166" width="236" height="38" rx="8" fill="#132238" stroke="#79c0ff" stroke-width="1.6"/>
+                    <text x="142" y="190" text-anchor="middle" fill="#E6EDF3" font-size="12">CI/CD 流水线 · 自动测试与部署</text>
+
+                    <rect x="282" y="166" width="228" height="38" rx="8" fill="#132238" stroke="#79c0ff" stroke-width="1.6"/>
+                    <text x="396" y="190" text-anchor="middle" fill="#E6EDF3" font-size="12">Pull Requests / Code Review</text>
+
+                    <path d="M 340 70 L 240 100" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#git-eco-arrow)"/>
+                    <path d="M 440 70 L 555 100" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#git-eco-arrow)"/>
+                    <path d="M 178 148 L 146 164" fill="none" stroke="#79c0ff" stroke-width="1.8" marker-end="url(#git-eco-arrow)"/>
+                    <path d="M 262 148 L 352 164" fill="none" stroke="#79c0ff" stroke-width="1.8" marker-end="url(#git-eco-arrow)"/>
+                </svg>
+            </div>
+            <figcaption>图 3 · Git 核心引擎、托管平台、CI/CD 与图形客户端生态</figcaption>
+            <details class="mermaid-source">
+                <summary>查看原始 Mermaid 源码</summary>
+                <pre><code>graph TD
+    Git[Git 核心引擎] --&gt; Platforms[托管平台: GitHub, GitLab]
+    Platforms --&gt; CICD[CI/CD 流水线: 自动化测试与部署]
+    Platforms --&gt; CodeReview[Pull Requests / Code Review]
+    Git --&gt; UI[图形界面: SourceTree, GitKraken]</code></pre>
+            </details>
+        </figure>
         <ul>
             <li><strong>Upstream:</strong> 纯文本代码文件、操作系统文件系统。</li>
             <li><strong>Downstream:</strong> 自动化部署体系(CI/CD)、开源协作生态。</li>
@@ -241,7 +490,7 @@
         <h2>8. Minimum Mental Model (最小记忆模型)</h2>
         <p>记住这张图景：</p>
         <ul>
-            <li><strong>三区流转：</strong> <code>修改</code>(Working) -> 挑选<code>打包</code>(Staging) -> <code>定格入库</code>(Commit)。</li>
+            <li><strong>三区流转：</strong> <code>修改</code>(Working) -&gt; 挑选<code>打包</code>(Staging) -&gt; <code>定格入库</code>(Commit)。</li>
             <li><strong>贴纸系统：</strong> Commit 是固定的石碑，Branch 是一张随时可以撕下来贴到新石碑上的便利贴。HEAD 是告诉系统“你现在正看着哪块石碑”的红外线。</li>
             <li><strong>Merge：</strong> 将两条分叉的河流汇聚。</li>
         </ul>
@@ -263,6 +512,6 @@
             <span class="highlight-text">Absolute freedom to experiment, fail, and collaborate without the fear of irreversible destruction.</span>
             <p style="margin-top: 10px; color: var(--text-muted); font-size: 1rem;">(我真正获得的不是文件备份系统，而是在不惧怕造成不可逆破坏的前提下，自由试错、失败与协作的绝对自由。)</p>
         </div>
-    </div>
+    </main>
 </body>
 </html>
